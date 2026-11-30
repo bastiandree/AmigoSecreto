@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMIGO SECRETO // WISHLIST</title>
-  <!-- Tailwind CSS CDN para utilidades responsivas rápidas y consistentes -->
+  <title>Amigo Secreto — Wishlist</title>
+
+  <!-- Tailwind CSS CDN para diseño fluido y adaptable en móvil, tablet y escritorio -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías Inter (lectura limpia) y JetBrains Mono (detalles técnicos cyberpunk) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
+    // Configuración de colores y fuentes para el tema oscuro masculino cyberpunk
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -20,9 +24,9 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
-            void: '#090c10',
-            panel: '#0f141b',
-            elevated: '#141b24',
+            void: '#080b10',
+            panel: '#0e141c',
+            elevated: '#141c27',
             cyberCyan: '#00f0ff',
             cyberGreen: '#10b981',
             cyberAmber: '#f59e0b',
@@ -33,12 +37,12 @@
   </script>
 
   <style>
-    /* Variables y estética base cyberpunk masculina minimalista */
+    /* Variables base del tema oscuro cyberpunk */
     :root {
-      --bg-void: #090c10;
-      --bg-panel: #0f141b;
-      --bg-elevated: #141b24;
-      --border-dim: #1d2633;
+      --bg-void: #080b10;
+      --bg-panel: #0e141c;
+      --bg-elevated: #141c27;
+      --border-dim: #1d2838;
       --border-active: #00f0ff;
       --cyan: #00f0ff;
       --green: #10b981;
@@ -54,23 +58,51 @@
       background-color: var(--bg-void);
       color: #e6edf5;
       font-family: 'Inter', system-ui, sans-serif;
-      background-image:
-        linear-gradient(to right, rgba(0, 240, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.025) 1px, transparent 1px),
-        radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.07), transparent 42%),
-        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.06), transparent 45%);
-      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
     }
 
     ::selection {
-      background: rgba(0, 240, 255, 0.22);
+      background: rgba(0, 240, 255, 0.24);
       color: #ffffff;
     }
 
-    /* Tarjetas de selección de regalo (Columna Izquierda) */
+    /* Fondo ambiental dinámico a pantalla completa */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ambient-layer.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Viñeta oscura para mantener alto contraste de texto sobre cualquier fondo */
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 35%, rgba(8, 11, 16, 0.35) 0%, rgba(8, 11, 16, 0.84) 72%, rgba(8, 11, 16, 0.96) 100%),
+        linear-gradient(180deg, rgba(8, 11, 16, 0.72) 0%, rgba(8, 11, 16, 0.45) 50%, rgba(8, 11, 16, 0.88) 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Tarjetas interactivas de la lista izquierda */
     .gift-card {
       position: relative;
-      background-color: var(--bg-panel);
+      background-color: rgba(14, 20, 28, 0.84);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border-dim);
       transition:
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -85,44 +117,40 @@
       left: 0;
       top: 10px;
       bottom: 10px;
-      width: 2px;
-      border-radius: 2px;
-      background-color: transparent;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: transparent;
       transition: background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .gift-card:hover {
-      transform: translateY(-2px) translateX(3px);
-      border-color: rgba(0, 240, 255, 0.45);
-      background-color: var(--bg-elevated);
+    /* Elevación sutil al pasar el cursor, enfocar o activar */
+    .gift-card:hover,
+    .gift-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(0, 240, 255, 0.55);
+      background-color: rgba(20, 28, 39, 0.92);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 240, 255, 0.12);
     }
 
     .gift-card.is-active {
-      transform: translateY(-2px) translateX(4px);
-      background-color: var(--bg-elevated);
-      border-color: rgba(0, 240, 255, 0.72);
-      box-shadow: 0 10px 28px -12px rgba(0, 240, 255, 0.28);
+      transform: translateY(-2px);
+      border-color: var(--border-active);
+      background-color: rgba(20, 28, 39, 0.95);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 240, 255, 0.14);
     }
 
     .gift-card.is-active::before {
-      background-color: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      background: linear-gradient(180deg, var(--cyan), var(--green));
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
     }
 
-    .gift-card.is-fav {
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    .gift-card.is-active.is-fav {
-      border-color: rgba(0, 240, 255, 0.78);
-    }
-
-    /* Marco HUD minimalista para la vitrina de previsualización */
+    /* Marco HUD minimalista del panel derecho */
     .hud-frame {
       position: relative;
-      background-color: var(--bg-panel);
+      background-color: rgba(14, 20, 28, 0.88);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border-dim);
-      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 22px 55px -20px rgba(0, 0, 0, 0.9);
     }
 
     .hud-corner {
@@ -137,11 +165,10 @@
     .hud-bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--green); border-left: 2px solid var(--green); }
     .hud-br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
 
-    /* Animación suave de transición al cambiar de regalo en el preview */
     @keyframes previewReveal {
       0% {
-        opacity: 0.25;
-        transform: scale(0.985) translateY(4px);
+        opacity: 0.3;
+        transform: scale(0.988) translateY(4px);
       }
       100% {
         opacity: 1;
@@ -150,133 +177,246 @@
     }
 
     .preview-animate {
-      animation: previewReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: previewReveal 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Botón principal de enlace */
+    /* Botón limpio de enlace sin mostrar la URL cruda */
     .cta-link-btn {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(16, 185, 129, 0.14));
-      border: 1px solid rgba(0, 240, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(0, 240, 255, 0.6);
       color: #ffffff;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cta-link-btn:hover {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.26), rgba(16, 185, 129, 0.24));
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(16, 185, 129, 0.25));
       border-color: var(--cyan);
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.24);
-      transform: translateY(-1px);
-    }
-
-    /* Detalles desplegables sin flecha por defecto */
-    details > summary {
-      list-style: none;
-    }
-    details > summary::-webkit-details-marker {
-      display: none;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
+      transform: translateY(-2px);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/20">
+<body class="min-h-screen antialiased relative">
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <!-- FONDO AMBIENTAL DINÁMICO A PANTALLA COMPLETA (5 ESCENAS TEMÁTICAS) -->
+  <div id="ambientBackdrop" class="ambient-backdrop" aria-hidden="true">
 
-    <!-- 1. HEADER MINIMALISTA TIPO DOSSIER TÁCTICO -->
-    <header class="border-b border-[#1d2633] pb-6 mb-8">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-        <div>
-          <div class="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-cyberCyan mb-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-cyberGreen animate-pulse"></span>
-            <span>SYS.GIFT // PROTOCOLO INTERCAMBIO</span>
-          </div>
-          <h1 class="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-            AMIGO SECRETO <span class="text-cyberCyan">//</span> WISHLIST
-          </h1>
-          <p class="font-mono text-xs sm:text-sm text-slate-400 mt-1.5 tracking-wider uppercase">
-            05 OPCIONES DE REFERENCIA <span class="text-slate-600 mx-1">·</span> SELECCIÓN CURADA
-          </p>
-        </div>
-
-        <!-- Botón limpio para copiar resumen y URL -->
-        <div class="flex items-center gap-3">
-          <button
-            id="copySummaryBtn"
-            type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#141b24] hover:bg-[#19222e] border border-[#283547] hover:border-cyberCyan text-xs sm:text-sm font-mono text-slate-100 transition-all cursor-pointer"
-          >
-            <svg class="w-4 h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>Copiar resumen</span>
-          </button>
-        </div>
+    <!-- Fondo 1: Warhammer 40,000: Space Marine 2 (Arte oficial desde Steam + respaldo sci-fi) -->
+    <div class="ambient-layer is-visible" data-ambient-index="0" style="background: radial-gradient(circle at 75% 30%, rgba(0, 160, 255, 0.22), transparent 55%), #070b12;">
+      <img
+        id="bgSpaceMarineImg"
+        src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/library_hero.jpg"
+        alt=""
+        class="w-full h-full object-cover object-center opacity-55"
+      />
+      <div id="bgSpaceMarineFallback" class="hidden w-full h-full">
+        <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <circle cx="1040" cy="380" r="320" stroke="#00f0ff" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="14 10"/>
+          <polygon points="1040,190 1150,350 1110,520 970,520 930,350" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" fill="rgba(0,240,255,0.05)"/>
+        </svg>
       </div>
+    </div>
 
-      <!-- Campos editables discretos persistidos en localStorage -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
-        <div class="bg-[#0f141b] border border-[#1d2633] focus-within:border-cyberCyan/60 rounded-lg px-3.5 py-2.5 transition-colors">
-          <label for="recipientInput" class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">
-            Para / Destinatario
-          </label>
-          <input
-            id="recipientInput"
-            type="text"
-            maxlength="60"
-            placeholder="Ej. Tu nombre o alias..."
-            class="w-full bg-transparent text-sm text-white placeholder-slate-600 focus:outline-none"
-          />
+    <!-- Fondo 2: Secador de Zapatos Eléctrico -> Escena enfocada en zapatillas urbanas/deportivas -->
+    <div class="ambient-layer" data-ambient-index="1" style="background: radial-gradient(circle at 72% 40%, rgba(0, 240, 255, 0.16), transparent 55%), radial-gradient(circle at 25% 75%, rgba(16, 185, 129, 0.16), transparent 55%), #080c12;">
+      <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <pattern id="sneakerGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" stroke="#00f0ff" stroke-opacity="0.07" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sneakerGrid)"/>
+
+        <!-- Zapatilla 1 estilizada -->
+        <g transform="translate(760, 240) rotate(-10)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 190 L330 190 C355 190 370 175 365 155 L340 125 L235 110 L175 45 L130 58 L115 105 L35 135 C15 145 10 170 20 190 Z" fill="rgba(0, 240, 255, 0.08)" stroke="#00f0ff" stroke-width="2.5"/>
+          <path d="M18 174 L358 174" stroke="#10b981" stroke-width="4"/>
+          <path d="M150 74 L175 84M140 92 L168 103M128 110 L158 122" stroke="#e6edf5" stroke-opacity="0.7" stroke-width="2.5"/>
+          <path d="M195 125 L235 162 M220 122 L262 162 M245 120 L288 162" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="2"/>
+        </g>
+
+        <!-- Zapatilla 2 estilizada -->
+        <g transform="translate(920, 430) rotate(8)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 190 L330 190 C355 190 370 175 365 155 L340 125 L235 110 L175 45 L130 58 L115 105 L35 135 C15 145 10 170 20 190 Z" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="2.5"/>
+          <path d="M18 174 L358 174" stroke="#00f0ff" stroke-width="4"/>
+          <path d="M150 74 L175 84M140 92 L168 103M128 110 L158 122" stroke="#e6edf5" stroke-opacity="0.7" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Fondo 3: Chao Pescao! -> Cardumen de peces: casi todos del mismo color y SOLO UNO de otro color -->
+    <div class="ambient-layer" data-ambient-index="2" style="background: radial-gradient(circle at 70% 42%, rgba(244, 63, 94, 0.16), transparent 58%), radial-gradient(circle at 30% 70%, rgba(0, 240, 255, 0.12), transparent 52%), #080c12;">
+      <svg class="w-full h-full opacity-65" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Grupo de peces de un mismo color (coral/rojo suave) -->
+        <g fill="rgba(251, 113, 133, 0.16)" stroke="#fb7185" stroke-opacity="0.55" stroke-width="2">
+          <!-- Pez coral 1 -->
+          <g transform="translate(690, 170)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+          <!-- Pez coral 2 -->
+          <g transform="translate(960, 195)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+          <!-- Pez coral 3 -->
+          <g transform="translate(1190, 290)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+          <!-- Pez coral 4 -->
+          <g transform="translate(740, 520)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+          <!-- Pez coral 5 -->
+          <g transform="translate(1030, 560)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+          <!-- Pez coral 6 -->
+          <g transform="translate(860, 710)">
+            <path d="M0 32 C38 0, 92 0, 128 32 C92 64, 38 64, 0 32 Z"/>
+            <polygon points="128,32 162,10 162,54"/>
+            <circle cx="28" cy="28" r="4" fill="#fb7185"/>
+          </g>
+        </g>
+
+        <!-- EL ÚNICO PEZ DE OTRO COLOR (Cian brillante destacado) -->
+        <g transform="translate(930, 365)" fill="rgba(0, 240, 255, 0.24)" stroke="#00f0ff" stroke-width="2.8">
+          <path d="M0 36 C42 0, 102 0, 142 36 C102 72, 42 72, 0 36 Z"/>
+          <polygon points="142,36 178,12 178,60"/>
+          <circle cx="32" cy="31" r="5" fill="#00f0ff"/>
+          <circle cx="930" cy="365" r="95" transform="translate(-930, -365)" fill="none" stroke="#00f0ff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="8 8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Fondo 4: Bandas Elásticas Gaccoa -> Escena de gimnasio (bandas elásticas y pesas) -->
+    <div class="ambient-layer" data-ambient-index="3" style="background: radial-gradient(circle at 75% 35%, rgba(16, 185, 129, 0.2), transparent 55%), radial-gradient(circle at 25% 75%, rgba(0, 240, 255, 0.14), transparent 55%), #070c0b;">
+      <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Bandas elásticas en tensión -->
+        <path d="M650 820 Q 1020 380 1420 140" stroke="#10b981" stroke-width="5" stroke-opacity="0.45"/>
+        <path d="M710 860 Q 1070 430 1460 200" stroke="#00f0ff" stroke-width="3.5" stroke-opacity="0.35"/>
+        <path d="M770 900 Q 1120 480 1500 260" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.3"/>
+
+        <!-- Mancuerna / Barra de gimnasio estilizada -->
+        <g transform="translate(880, 340) rotate(-22)" stroke="#10b981" stroke-opacity="0.55" stroke-width="2.5">
+          <rect x="30" y="34" width="260" height="12" rx="4" fill="rgba(16, 185, 129, 0.12)"/>
+          <rect x="0" y="10" width="24" height="60" rx="5" fill="rgba(16, 185, 129, 0.16)"/>
+          <rect x="28" y="18" width="16" height="44" rx="4" fill="rgba(0, 240, 255, 0.12)"/>
+          <rect x="276" y="18" width="16" height="44" rx="4" fill="rgba(0, 240, 255, 0.12)"/>
+          <rect x="296" y="10" width="24" height="60" rx="5" fill="rgba(16, 185, 129, 0.16)"/>
+        </g>
+
+        <!-- Pesa rusa / Kettlebell estilizada -->
+        <g transform="translate(1080, 540)" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="2.5">
+          <path d="M36 42 C36 12, 84 12, 84 42" fill="none" stroke-width="5"/>
+          <rect x="22" y="42" width="76" height="72" rx="22" fill="rgba(16, 185, 129, 0.12)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Fondo 5: Audífonos Anker Soundcore P20i -> Notas musicales y ondas de audio -->
+    <div class="ambient-layer" data-ambient-index="4" style="background: radial-gradient(circle at 74% 40%, rgba(0, 240, 255, 0.2), transparent 55%), radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.16), transparent 55%), #080b13;">
+      <svg class="w-full h-full opacity-60" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Ondas sonoras concéntricas -->
+        <circle cx="1020" cy="440" r="130" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="1020" cy="440" r="220" stroke="#10b981" stroke-opacity="0.22" stroke-width="1.8" stroke-dasharray="12 10"/>
+        <circle cx="1020" cy="440" r="320" stroke="#00f0ff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+        <!-- Nota musical doble (corcheas) -->
+        <g transform="translate(940, 260)" stroke="#00f0ff" stroke-width="3" fill="rgba(0, 240, 255, 0.22)">
+          <path d="M24 90 V20 L84 8 V78" fill="none"/>
+          <path d="M24 20 L84 8" stroke="#10b981" stroke-width="6"/>
+          <ellipse cx="12" cy="92" rx="14" ry="10" transform="rotate(-18 12 92)"/>
+          <ellipse cx="72" cy="80" rx="14" ry="10" transform="rotate(-18 72 80)"/>
+        </g>
+
+        <!-- Nota musical simple 1 -->
+        <g transform="translate(760, 440)" stroke="#10b981" stroke-width="2.8" fill="rgba(16, 185, 129, 0.22)">
+          <path d="M22 72 V14 L46 22" fill="none"/>
+          <ellipse cx="11" cy="74" rx="12" ry="8.5" transform="rotate(-18 11 74)"/>
+        </g>
+
+        <!-- Nota musical simple 2 -->
+        <g transform="translate(1160, 490)" stroke="#00f0ff" stroke-width="2.8" fill="rgba(0, 240, 255, 0.22)">
+          <path d="M22 76 V16 L46 24" fill="none"/>
+          <ellipse cx="11" cy="78" rx="12" ry="8.5" transform="rotate(-18 11 78)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- ENCABEZADO LIMPIO: 'Wishlist' arriba, 'Amigo Secreto' y botón 'Copiar lista' -->
+    <header class="border-b border-[#1d2838] pb-6 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-cyberCyan mb-1.5">
+            Wishlist
+          </p>
+          <h1 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Amigo Secreto
+          </h1>
         </div>
 
-        <div class="bg-[#0f141b] border border-[#1d2633] focus-within:border-cyberGreen/60 rounded-lg px-3.5 py-2.5 transition-colors">
-          <label for="budgetInput" class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">
-            Presupuesto referencial
-          </label>
-          <input
-            id="budgetInput"
-            type="text"
-            maxlength="60"
-            placeholder="Ej. ~$20.000 CLP"
-            class="w-full bg-transparent text-sm text-white placeholder-slate-600 focus:outline-none font-mono"
-          />
-        </div>
+        <button
+          id="copySummaryBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#141c27]/95 hover:bg-[#1b2636] border border-[#2a394e] hover:border-cyberCyan text-xs sm:text-sm font-mono text-slate-100 transition-all cursor-pointer active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copiar lista</span>
+        </button>
       </div>
     </header>
 
-    <!-- 2. VITRINA INTERACTIVA DE PREVISUALIZACIÓN (MASTER-DETAIL) -->
+    <!-- VITRINA INTERACTIVA TIPO MASTER-DETAIL -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-      <!-- COLUMNA IZQUIERDA: Lista de los 5 regalos -->
+      <!-- Columna izquierda: 5 regalos -->
       <section class="lg:col-span-5 space-y-3" aria-label="Lista de 5 regalos referenciales">
         <div class="flex items-center justify-between px-1 mb-2">
           <span class="font-mono text-xs uppercase tracking-wider text-slate-400">
-            [ Índice de opciones ]
+            05 opciones referenciales
           </span>
           <span class="font-mono text-[11px] text-slate-500">
-            Pasa el cursor o toca para explorar
+            Pasa el mouse o toca
           </span>
         </div>
 
         <div id="giftListContainer" class="space-y-3">
-          <!-- Se renderiza dinámicamente desde JS -->
+          <!-- Renderizado dinámicamente por JavaScript -->
         </div>
       </section>
 
-      <!-- COLUMNA DERECHA: Panel de Previsualización Dinámica (Sticky en escritorio) -->
-      <section id="previewSection" class="lg:col-span-7 lg:sticky lg:top-6" aria-label="Previsualización detallada del regalo">
+      <!-- Columna derecha: Previsualización detallada del regalo seleccionado -->
+      <section id="previewSection" class="lg:col-span-7 lg:sticky lg:top-6" aria-label="Previsualización del regalo">
         <div class="hud-frame rounded-xl p-5 sm:p-6 overflow-hidden">
-          <!-- Esquinas HUD -->
           <span class="hud-corner hud-tl"></span>
           <span class="hud-corner hud-tr"></span>
           <span class="hud-corner hud-bl"></span>
           <span class="hud-corner hud-br"></span>
 
           <div id="previewContent" class="space-y-5">
-            <!-- Barra superior del visor -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2633] pb-3">
+            <!-- Encabezado de categoría y tienda -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2838] pb-3">
               <div class="flex items-center gap-2">
                 <span id="previewCode" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">
-                  OPT // 01
+                  01
                 </span>
                 <span id="previewCategory" class="font-mono text-xs text-cyberGreen bg-cyberGreen/10 border border-cyberGreen/30 px-2.5 py-0.5 rounded">
                   Videojuego PC
@@ -289,27 +429,23 @@
               </div>
             </div>
 
-            <!-- Contenedor visual del producto (Foto real o SVG técnico de respaldo) -->
-            <div class="relative w-full aspect-[16/10] rounded-lg bg-[#090c10] border border-[#1d2633] overflow-hidden flex items-center justify-center group">
+            <!-- Imagen del producto con respaldo SVG automático -->
+            <div class="relative w-full aspect-[16/10] rounded-lg bg-[#080b10]/90 border border-[#1d2838] overflow-hidden flex items-center justify-center group">
               <img
                 id="previewImage"
                 src=""
                 alt=""
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
-              <!-- Respaldo SVG técnico cyberpunk si la imagen local aún no existe o falla -->
-              <div id="previewSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center">
-                <!-- SVG inyectado dinámicamente -->
-              </div>
+              <div id="previewSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center"></div>
 
-              <!-- Etiqueta flotante de precio referencial -->
-              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-[#090c10]/90 backdrop-blur-sm border border-[#283547] font-mono text-xs sm:text-sm text-cyberCyan shadow-lg">
+              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-[#080b10]/90 backdrop-blur-sm border border-[#2a394e] font-mono text-xs sm:text-sm text-cyberCyan shadow-lg">
                 <span class="text-slate-400 text-[11px] mr-1">REF:</span>
                 <span id="previewPrice" class="font-semibold">Ver en Steam</span>
               </div>
             </div>
 
-            <!-- Título, descripción y especificaciones -->
+            <!-- Información y especificaciones -->
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-3">
                 <h2 id="previewTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
@@ -320,26 +456,21 @@
                 </span>
               </div>
 
-              <p id="previewDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Acción en tercera persona en el universo Warhammer 40K. Campaña cooperativa y combates masivos contra los Tiránidos.
-              </p>
+              <p id="previewDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
 
-              <!-- Chips de especificaciones clave -->
-              <div id="previewSpecs" class="flex flex-wrap gap-2 pt-1">
-                <!-- Se inyectan chips dinámicamente -->
-              </div>
+              <div id="previewSpecs" class="flex flex-wrap gap-2 pt-1"></div>
             </div>
 
-            <!-- Pie de acción con botón limpio sin exponer URL cruda -->
-            <div class="pt-4 border-t border-[#1d2633] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <!-- Botón limpio 'Ver producto' sin mostrar la URL completa -->
+            <div class="pt-4 border-t border-[#1d2838] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div class="font-mono text-xs text-slate-400 flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
-                <span>Enlace verificado · Abre en nueva pestaña</span>
+                <span>Enlace directo del producto</span>
               </div>
 
               <a
                 id="previewLinkBtn"
-                href="https://store.steampowered.com/app/2183900/Warhammer_40000_Space_Marine_2/"
+                href="#"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="cta-link-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-mono text-sm font-semibold tracking-wide text-center"
@@ -352,49 +483,18 @@
         </div>
       </section>
     </main>
-
-    <!-- 3. GUÍA COLAPSABLE PARA GITHUB PAGES AL PIE DE PÁGINA -->
-    <footer class="mt-12 pt-6 border-t border-[#1d2633]">
-      <details class="group bg-[#0f141b] border border-[#1d2633] rounded-lg overflow-hidden">
-        <summary class="flex items-center justify-between gap-4 px-4 py-3.5 cursor-pointer font-mono text-xs text-slate-400 hover:text-slate-200 transition-colors">
-          <div class="flex items-center gap-2">
-            <span class="text-cyberGreen">&gt;_</span>
-            <span>Cómo publicar esta página con las fotos en GitHub Pages (3 pasos)</span>
-          </div>
-          <span class="text-cyberCyan group-open:rotate-45 transition-transform duration-200 text-base leading-none">+</span>
-        </summary>
-
-        <div class="px-4 pb-4 pt-2 border-t border-[#1d2633] text-xs sm:text-sm text-slate-300 space-y-2.5">
-          <ol class="list-decimal list-inside space-y-2 leading-relaxed">
-            <li>
-              Crea un repositorio público en GitHub (por ejemplo <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">amigo-secreto</code>).
-            </li>
-            <li>
-              Sube este archivo como <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">index.html</code> en la raíz del repositorio junto con las 4 imágenes de Mercado Libre nombradas exactamente:
-              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo2.jpg</code>,
-              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo3.jpg</code>,
-              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo4.jpg</code> y
-              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo5.jpg</code>.
-            </li>
-            <li>
-              Ve a <strong class="text-white">Settings &gt; Pages</strong>, selecciona <strong class="text-white">Deploy from a branch</strong>, elige la rama <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">main</code> y carpeta <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">/ (root)</code>. Guarda y en un par de minutos tendrás tu link listo.
-            </li>
-          </ol>
-        </div>
-      </details>
-    </footer>
   </div>
 
-  <!-- Notificación Toast no intrusiva -->
+  <!-- Contenedor de notificaciones toast (sin usar alert()) -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'amigo_secreto_vitrina_cyber_v1';
+      var STORAGE_KEY = 'amigo_secreto_wishlist_v3';
 
-      // Datos exactos de los 5 regalos referenciales
+      // Definición de los 5 regalos referenciales
       var GIFTS = [
         {
           id: 'gift-01',
@@ -406,82 +506,81 @@
           link: 'https://store.steampowered.com/app/2183900/Warhammer_40000_Space_Marine_2/',
           image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg',
           localHint: '',
-          description: 'Acción en tercera persona en el universo Warhammer 40K. Campaña cooperativa y combates masivos contra los Tiránidos.',
+          description: 'Acción en tercera persona ambientada en el universo Warhammer 40K con campaña cooperativa y combates intensos.',
           specs: ['PC / Steam', 'Acción 3ra Persona', 'Campaña Co-op & PvP'],
           svgType: 'game'
         },
         {
           id: 'gift-02',
           num: '02',
-          title: 'Secador de Zapatos Eléctrico Portátil',
-          category: 'Utilidad / Hogar',
+          title: 'Secador De Zapatos Eléctrico Portátil Desodoriza Seca Rápido',
+          category: 'Calzado / Utilidad',
           store: 'Mercado Libre',
           price: '~$19.420 CLP',
           link: 'https://meli.la/2k3bsWU',
           image: 'regalo2.jpg',
-          localHint: 'Sube regalo2.jpg al repositorio para ver la foto del producto',
+          localHint: 'Imagen local: regalo2.jpg',
           description: 'Secador plegable y portátil (130W, 220V) con timer ajustable, temperatura máxima de 48°C y efecto desodorante.',
-          specs: ['130W · 220V', 'Timer ajustable · Máx 48°C', 'Plegable y desodorante'],
+          specs: ['130W · 220V', 'Timer · Máx 48°C', 'Plegable y desodorante'],
           svgType: 'dryer'
         },
         {
           id: 'gift-03',
           num: '03',
-          title: 'Juego de Mesa Chao Pescao!',
+          title: 'Chao Pescao!',
           category: 'Juego de Mesa',
           store: 'Mercado Libre',
           price: '~$17.991 CLP',
           link: 'https://meli.la/2xnonzD',
           image: 'regalo3.jpg',
-          localHint: 'Sube regalo3.jpg al repositorio para ver la foto del producto',
-          description: 'Juego party de deducción rápida de Big Potato Games para 4 a 10 jugadores. Ideal para previas y juntas con amigos.',
-          specs: ['4 a 10 jugadores', 'Big Potato Games', 'Party / Deducción rápida'],
+          localHint: 'Imagen local: regalo3.jpg',
+          description: 'Juego party de deducción rápida para 4 a 10 jugadores, ideal para reuniones y juntas con amigos.',
+          specs: ['4 a 10 jugadores', 'Juego de Mesa', 'Party / Deducción'],
           svgType: 'boardgame'
         },
         {
           id: 'gift-04',
           num: '04',
-          title: 'Bandas Elásticas Resistencia Fitness Gaccoa',
-          category: 'Entrenamiento',
+          title: 'Bandas Elásticas Resistencia Fitness Correa De Ejercicios Variado Gac-101197 Gaccoa',
+          category: 'Gimnasio / Fitness',
           store: 'Mercado Libre',
           price: '~$16.140 CLP',
           link: 'https://meli.la/2gPYWTV',
           image: 'regalo4.jpg',
-          localHint: 'Sube regalo4.jpg al repositorio para ver la foto del producto',
-          description: 'Set completo Gac-101197 con bandas de distintos niveles (2 kg a 57 kg), manillas acolchadas, mosquetones metálicos y anclaje.',
-          specs: ['Resistencia 2 kg a 57 kg', 'Manillas + mosquetones', 'Anclaje para puerta'],
+          localHint: 'Imagen local: regalo4.jpg',
+          description: 'Set Gac-101197 con bandas elásticas de resistencia (2 kg a 57 kg), manillas, mosquetones metálicos y correa de anclaje.',
+          specs: ['Resistencia 2 kg a 57 kg', 'Manillas + mosquetones', 'Correa de sujeción'],
           svgType: 'fitness'
         },
         {
           id: 'gift-05',
           num: '05',
-          title: 'Audífonos Anker Soundcore P20i',
-          category: 'Audio / Tech',
+          title: 'Audífonos Anker Soundcore P20i Inalámbricos True Wireless Bluetooth 5.3 Negro',
+          category: 'Audio / Música',
           store: 'Mercado Libre',
           price: '~$18.990 CLP',
           link: 'https://meli.la/2m4xvqY',
           image: 'regalo5.jpg',
-          localHint: 'Sube regalo5.jpg al repositorio para ver la foto del producto',
-          description: 'Audífonos True Wireless Bluetooth 5.3 color negro. Drivers de 10 mm con BassUp, 30h de batería, app con EQ y resistencia IPX5.',
-          specs: ['Bluetooth 5.3 · 30h batería', 'Drivers 10 mm BassUp', 'Resistencia IPX5 · App EQ'],
+          localHint: 'Imagen local: regalo5.jpg',
+          description: 'Audífonos inalámbricos True Wireless Bluetooth 5.3 en color negro, con drivers de 10 mm, 30h de batería, EQ en app y IPX5.',
+          specs: ['Bluetooth 5.3 · 30h batería', 'Drivers 10 mm', 'Resistencia IPX5 · App EQ'],
           svgType: 'earbuds'
         }
       ];
 
-      // Estado persistente
+      // Estado de la aplicación
       var state = {
-        recipient: '',
-        budget: '~$20.000 CLP',
         activeIndex: 0,
         favoriteId: 'gift-01'
       };
 
-      // Referencias DOM
+      // Referencias del DOM
       var els = {
-        recipientInput: document.getElementById('recipientInput'),
-        budgetInput: document.getElementById('budgetInput'),
         copySummaryBtn: document.getElementById('copySummaryBtn'),
         giftListContainer: document.getElementById('giftListContainer'),
+        ambientLayers: document.querySelectorAll('.ambient-layer'),
+        bgSpaceMarineImg: document.getElementById('bgSpaceMarineImg'),
+        bgSpaceMarineFallback: document.getElementById('bgSpaceMarineFallback'),
         previewSection: document.getElementById('previewSection'),
         previewContent: document.getElementById('previewContent'),
         previewCode: document.getElementById('previewCode'),
@@ -498,70 +597,69 @@
         toastContainer: document.getElementById('toastContainer')
       };
 
-      // Ilustraciones SVG técnicas estilo cyberpunk para respaldo limpio
+      // Configura respaldo automático para la imagen de fondo de Space Marine 2
+      if (els.bgSpaceMarineImg) {
+        els.bgSpaceMarineImg.onerror = function () {
+          if (els.bgSpaceMarineImg.src.indexOf('header.jpg') === -1) {
+            els.bgSpaceMarineImg.src = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg';
+          } else {
+            els.bgSpaceMarineImg.classList.add('hidden');
+            if (els.bgSpaceMarineFallback) {
+              els.bgSpaceMarineFallback.classList.remove('hidden');
+            }
+          }
+        };
+      }
+
+      // Respaldo SVG técnico si una imagen local aún no ha sido subida
       function getCyberSvgMarkup(type) {
         switch (type) {
           case 'game':
             return (
-              '<svg class="w-28 h-28 text-cyberCyan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">' +
+              '<svg class="w-24 h-24 text-cyberCyan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">' +
                 '<rect x="18" y="36" width="84" height="48" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
                 '<path d="M38 52v16M30 60h16" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>' +
                 '<circle cx="80" cy="54" r="3.5" fill="#00f0ff"/>' +
                 '<circle cx="89" cy="62" r="3.5" fill="#10b981"/>' +
-                '<circle cx="71" cy="62" r="3.5" fill="#f59e0b"/>' +
-                '<circle cx="80" cy="70" r="3.5" fill="#00f0ff"/>' +
-                '<path d="M48 24h24l4 12H44l4-12z" stroke="#64748b"/>' +
               '</svg>'
             );
           case 'dryer':
             return (
-              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
                 '<rect x="28" y="76" width="64" height="22" rx="6" stroke="#00f0ff" fill="rgba(0,240,255,0.06)"/>' +
-                '<path d="M42 76V36c0-5 4-9 9-9h2v49" stroke="#10b981"/>' +
-                '<path d="M78 76V36c0-5-4-9-9-9h-2v49" stroke="#10b981"/>' +
-                '<path d="M35 44h10M75 44h10M35 54h10M75 54h10" stroke="#00f0ff" stroke-linecap="round"/>' +
-                '<circle cx="60" cy="87" r="5" stroke="#f59e0b"/>' +
+                '<path d="M42 76V36c0-5 4-9 9-9h2v49M78 76V36c0-5-4-9-9-9h-2v49" stroke="#10b981"/>' +
               '</svg>'
             );
           case 'boardgame':
             return (
-              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
                 '<rect x="26" y="20" width="68" height="80" rx="8" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
                 '<path d="M42 54c12-12 28-12 40 0-12 12-28 12-40 0z" stroke="#10b981" fill="rgba(16,185,129,0.1)"/>' +
-                '<path d="M82 54l10-8v16l-10-8z" stroke="#10b981"/>' +
-                '<circle cx="52" cy="52" r="2.5" fill="#f59e0b"/>' +
-                '<path d="M38 78h44M38 86h28" stroke="#64748b" stroke-linecap="round"/>' +
               '</svg>'
             );
           case 'fitness':
             return (
-              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.8">' +
+              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.8">' +
                 '<ellipse cx="42" cy="56" rx="14" ry="28" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
                 '<ellipse cx="78" cy="56" rx="14" ry="28" stroke="#10b981" fill="rgba(16,185,129,0.05)"/>' +
-                '<path d="M26 92h22M72 92h22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' +
-                '<path d="M37 84v8M83 84v8" stroke="#94a3b8"/>' +
               '</svg>'
             );
           default:
             return (
-              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
                 '<rect x="30" y="64" width="60" height="34" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
-                '<path d="M30 78h60" stroke="#1e293b"/>' +
-                '<circle cx="46" cy="38" r="10" stroke="#10b981" fill="rgba(16,185,129,0.08)"/>' +
-                '<path d="M46 48v12" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>' +
-                '<circle cx="74" cy="38" r="10" stroke="#10b981" fill="rgba(16,185,129,0.08)"/>' +
-                '<path d="M74 48v12" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>' +
-                '<circle cx="60" cy="86" r="2.5" fill="#f59e0b"/>' +
+                '<circle cx="46" cy="38" r="10" stroke="#10b981"/>' +
+                '<circle cx="74" cy="38" r="10" stroke="#10b981"/>' +
               '</svg>'
             );
         }
       }
 
-      // Notificación Toast
+      // Mostrar notificación temporal
       function showToast(message) {
         if (!els.toastContainer) return;
         var toast = document.createElement('div');
-        toast.className = 'px-4 py-2.5 rounded-lg bg-[#141b24] border border-cyberCyan/70 text-xs font-mono text-white shadow-xl transition-opacity duration-200';
+        toast.className = 'px-4 py-2.5 rounded-lg bg-[#141c27] border border-cyberCyan/70 text-xs font-mono text-white shadow-xl transition-opacity duration-200';
         toast.textContent = message;
         els.toastContainer.appendChild(toast);
 
@@ -570,10 +668,10 @@
           setTimeout(function () {
             if (toast.parentNode) toast.parentNode.removeChild(toast);
           }, 220);
-        }, 2200);
+        }, 2000);
       }
 
-      // Copiar al portapapeles con fallback compatible en iframes y GitHub Pages
+      // Copiar texto al portapapeles con respaldo
       function copyText(text, okMsg) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           navigator.clipboard.writeText(text).then(
@@ -598,7 +696,7 @@
           document.body.removeChild(ta);
           showToast(okMsg);
         } catch (err) {
-          showToast('No se pudo copiar automáticamente');
+          showToast('No se pudo copiar');
         }
       }
 
@@ -607,13 +705,11 @@
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
-          var data = JSON.parse(raw);
-          if (!data || typeof data !== 'object') return;
-          if (typeof data.recipient === 'string') state.recipient = data.recipient;
-          if (typeof data.budget === 'string') state.budget = data.budget;
-          if (typeof data.favoriteId === 'string') state.favoriteId = data.favoriteId;
-          if (typeof data.activeIndex === 'number' && data.activeIndex >= 0 && data.activeIndex < GIFTS.length) {
-            state.activeIndex = data.activeIndex;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (typeof parsed.favoriteId === 'string') state.favoriteId = parsed.favoriteId;
+          if (typeof parsed.activeIndex === 'number' && parsed.activeIndex >= 0 && parsed.activeIndex < GIFTS.length) {
+            state.activeIndex = parsed.activeIndex;
           }
         } catch (err) {
           // Ignorar errores de almacenamiento
@@ -623,8 +719,6 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            recipient: state.recipient,
-            budget: state.budget,
             favoriteId: state.favoriteId,
             activeIndex: state.activeIndex
           }));
@@ -633,7 +727,21 @@
         }
       }
 
-      // Renderizar tarjetas de la columna izquierda
+      // Cambiar capa de fondo ambiental según el regalo activo
+      function updateAmbientBackground(activeIndex) {
+        if (!els.ambientLayers || !els.ambientLayers.length) return;
+        for (var i = 0; i < els.ambientLayers.length; i++) {
+          var layer = els.ambientLayers[i];
+          var idx = parseInt(layer.getAttribute('data-ambient-index'), 10);
+          if (idx === activeIndex) {
+            layer.classList.add('is-visible');
+          } else {
+            layer.classList.remove('is-visible');
+          }
+        }
+      }
+
+      // Renderizar lista de 5 regalos
       function renderGiftList() {
         els.giftListContainer.innerHTML = '';
 
@@ -645,12 +753,8 @@
           card.setAttribute('tabindex', '0');
           card.setAttribute('role', 'button');
           card.setAttribute('aria-pressed', String(isActive));
-          card.className =
-            'gift-card rounded-xl p-4 cursor-pointer select-none focus:outline-none focus:ring-1 focus:ring-cyberCyan ' +
-            (isActive ? 'is-active ' : '') +
-            (isFav ? 'is-fav' : '');
+          card.className = 'gift-card rounded-xl p-4 cursor-pointer select-none focus:outline-none ' + (isActive ? 'is-active' : '');
 
-          // Fila superior: número, tienda y botón favorito
           var topRow = document.createElement('div');
           topRow.className = 'flex items-center justify-between gap-2 mb-1.5';
 
@@ -658,26 +762,25 @@
           leftMeta.className = 'flex items-center gap-2';
 
           var numBadge = document.createElement('span');
-          numBadge.className = 'font-mono text-xs font-bold ' + (isActive ? 'text-cyberCyan' : 'text-slate-500');
+          numBadge.className = 'font-mono text-xs font-bold ' + (isActive ? 'text-cyberCyan' : 'text-slate-400');
           numBadge.textContent = gift.num;
 
-          var dotSep = document.createElement('span');
-          dotSep.className = 'text-slate-600 text-xs';
-          dotSep.textContent = '//';
+          var sep = document.createElement('span');
+          sep.className = 'text-slate-600 text-xs';
+          sep.textContent = '//';
 
           var storeBadge = document.createElement('span');
-          storeBadge.className = 'font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#090c10] border border-[#1d2633] text-slate-300';
+          storeBadge.className = 'font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#080b10] border border-[#1d2838] text-slate-300';
           storeBadge.textContent = gift.store;
 
           leftMeta.appendChild(numBadge);
-          leftMeta.appendChild(dotSep);
+          leftMeta.appendChild(sep);
           leftMeta.appendChild(storeBadge);
 
-          // Botón discreto de Top Pick / Favorito
           var favBtn = document.createElement('button');
           favBtn.type = 'button';
-          favBtn.title = isFav ? 'Tu favorito principal' : 'Marcar como favorito';
-          favBtn.setAttribute('aria-label', isFav ? 'Favorito seleccionado' : 'Marcar como favorito');
+          favBtn.title = isFav ? 'Favorito principal' : 'Marcar como favorito';
+          favBtn.setAttribute('aria-label', isFav ? 'Quitar favorito' : 'Marcar como favorito');
           favBtn.className =
             'inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] border transition-colors cursor-pointer ' +
             (isFav
@@ -691,22 +794,17 @@
             saveState();
             renderGiftList();
             renderPreview(false);
-            if (state.favoriteId === gift.id) {
-              showToast('Marcado como Top Pick: ' + gift.title);
-            }
           });
 
           topRow.appendChild(leftMeta);
           topRow.appendChild(favBtn);
 
-          // Título del producto
           var titleEl = document.createElement('h3');
           titleEl.className = 'text-sm sm:text-base font-semibold leading-snug ' + (isActive ? 'text-white' : 'text-slate-200');
           titleEl.textContent = gift.title;
 
-          // Pie de tarjeta: categoría + precio referencial
           var bottomRow = document.createElement('div');
-          bottomRow.className = 'flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#1d2633]/70 font-mono text-[11px]';
+          bottomRow.className = 'flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#1d2838]/80 font-mono text-[11px]';
 
           var catEl = document.createElement('span');
           catEl.className = 'text-cyberGreen';
@@ -723,19 +821,19 @@
           card.appendChild(titleEl);
           card.appendChild(bottomRow);
 
-          // Interacción fluida al pasar el cursor (hover / mouseenter)
+          // Hover con el mouse cambia la previsualización y el fondo
           card.addEventListener('mouseenter', function () {
             if (state.activeIndex !== index) {
               selectGift(index, false);
             }
           });
 
-          // Interacción al hacer clic o tap (en móvil hace scroll suave hacia el visor si queda abajo)
+          // Clic o toque selecciona y en móvil acerca a la previsualización
           card.addEventListener('click', function () {
             selectGift(index, window.innerWidth < 1024);
           });
 
-          // Accesibilidad con teclado
+          // Soporte para teclado (Enter / Espacio)
           card.addEventListener('keydown', function (ev) {
             if (ev.key === 'Enter' || ev.key === ' ') {
               ev.preventDefault();
@@ -747,10 +845,12 @@
         });
       }
 
-      // Actualizar panel derecho de previsualización
+      // Actualizar panel de previsualización
       function renderPreview(animate) {
         var gift = GIFTS[state.activeIndex] || GIFTS[0];
         var isFav = gift.id === state.favoriteId;
+
+        updateAmbientBackground(state.activeIndex);
 
         if (animate && els.previewContent) {
           els.previewContent.classList.remove('preview-animate');
@@ -758,7 +858,7 @@
           els.previewContent.classList.add('preview-animate');
         }
 
-        els.previewCode.textContent = 'OPT // ' + gift.num;
+        els.previewCode.textContent = gift.num;
         els.previewCategory.textContent = gift.category;
         els.previewStore.textContent = gift.store;
         els.previewPrice.textContent = gift.price;
@@ -772,16 +872,14 @@
           els.previewFavPill.classList.add('hidden');
         }
 
-        // Renderizar chips de especificaciones
         els.previewSpecs.innerHTML = '';
         gift.specs.forEach(function (spec) {
           var chip = document.createElement('span');
-          chip.className = 'font-mono text-[11px] px-2.5 py-1 rounded bg-[#090c10] border border-[#1d2633] text-slate-300';
+          chip.className = 'font-mono text-[11px] px-2.5 py-1 rounded bg-[#080b10]/90 border border-[#1d2838] text-slate-300';
           chip.textContent = spec;
           els.previewSpecs.appendChild(chip);
         });
 
-        // Cargar imagen del producto con fallback automático limpio
         els.previewSvgFallback.classList.add('hidden');
         els.previewImage.classList.remove('hidden');
         els.previewImage.alt = gift.title;
@@ -792,9 +890,7 @@
           els.previewSvgFallback.innerHTML =
             getCyberSvgMarkup(gift.svgType) +
             '<span class="mt-2 font-mono text-xs text-slate-300">' + gift.title + '</span>' +
-            (gift.localHint
-              ? '<span class="mt-1 font-mono text-[11px] text-slate-500">' + gift.localHint + '</span>'
-              : '');
+            (gift.localHint ? '<span class="mt-1 font-mono text-[11px] text-slate-500">' + gift.localHint + '</span>' : '');
         };
 
         els.previewImage.src = gift.image;
@@ -811,53 +907,25 @@
         }
       }
 
-      // Generar texto limpio para compartir por WhatsApp / Discord / Slack
+      // Construir lista en texto plano para copiar
       function buildSummaryText() {
-        var lines = [];
-        var who = state.recipient.trim();
-        var budget = state.budget.trim();
-
-        lines.push('AMIGO SECRETO // WISHLIST' + (who ? ' — ' + who : ''));
-        if (budget) {
-          lines.push('Presupuesto referencial: ' + budget);
-        }
-        lines.push('');
-        lines.push('05 OPCIONES DE REFERENCIA:');
-
+        var lines = ['Amigo Secreto — Wishlist', ''];
         GIFTS.forEach(function (g) {
           var favMark = g.id === state.favoriteId ? ' [★ TOP PICK]' : '';
           lines.push(g.num + '. ' + g.title + ' (' + g.store + ' · ' + g.price + ')' + favMark);
           lines.push('   Link: ' + g.link);
         });
-
-        var pageUrl = window.location.href;
-        if (pageUrl && pageUrl.indexOf('http') === 0) {
-          lines.push('');
-          lines.push('Ver vitrina interactiva: ' + pageUrl);
-        }
-
         return lines.join('\n');
       }
 
       // Inicialización
       loadState();
 
-      els.recipientInput.value = state.recipient;
-      els.budgetInput.value = state.budget;
-
-      els.recipientInput.addEventListener('input', function () {
-        state.recipient = els.recipientInput.value;
-        saveState();
-      });
-
-      els.budgetInput.addEventListener('input', function () {
-        state.budget = els.budgetInput.value;
-        saveState();
-      });
-
-      els.copySummaryBtn.addEventListener('click', function () {
-        copyText(buildSummaryText(), 'Resumen de los 5 regalos copiado');
-      });
+      if (els.copySummaryBtn) {
+        els.copySummaryBtn.addEventListener('click', function () {
+          copyText(buildSummaryText(), 'Lista de 5 regalos copiada');
+        });
+      }
 
       renderGiftList();
       renderPreview(false);
