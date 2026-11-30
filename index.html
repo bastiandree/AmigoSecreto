@@ -3,827 +3,589 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amigo Secreto // Lista</title>
+  <title>AMIGO SECRETO // WISHLIST</title>
+  <!-- Tailwind CSS CDN para utilidades responsivas rápidas y consistentes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            void: '#090c10',
+            panel: '#0f141b',
+            elevated: '#141b24',
+            cyberCyan: '#00f0ff',
+            cyberGreen: '#10b981',
+            cyberAmber: '#f59e0b',
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
+    /* Variables y estética base cyberpunk masculina minimalista */
     :root {
-      --bg-void: #07090d;
-      --bg-panel: #0d1117;
-      --bg-elevated: #131922;
-      --bg-input: #0a0e14;
-      --border-subtle: #1e2736;
-      --border-strong: #2b384d;
-
-      --text-primary: #e6edf5;
-      --text-secondary: #9aa7b8;
-      --text-muted: #687587;
-
-      --accent-cyan: #22d3ee;
-      --accent-steel: #38bdf8;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-
-      --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, sans-serif;
-      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
-      --radius: 6px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+      --bg-void: #090c10;
+      --bg-panel: #0f141b;
+      --bg-elevated: #141b24;
+      --border-dim: #1d2633;
+      --border-active: #00f0ff;
+      --cyan: #00f0ff;
+      --green: #10b981;
+      --amber: #f59e0b;
     }
 
     html {
       color-scheme: dark;
+      scroll-behavior: smooth;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
       background-color: var(--bg-void);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.5;
+      color: #e6edf5;
+      font-family: 'Inter', system-ui, sans-serif;
       background-image:
-        linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.08), transparent 45%),
-        radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.07), transparent 40%);
-      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+        linear-gradient(to right, rgba(0, 240, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.07), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.06), transparent 45%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
     }
 
     ::selection {
-      background: rgba(34, 211, 238, 0.22);
+      background: rgba(0, 240, 255, 0.22);
       color: #ffffff;
     }
 
-    .container {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-    }
-
-    /* Cabecera y campos editables */
-    .header {
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
-    }
-
-    .eyebrow span {
-      color: var(--accent-green);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .meta-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .meta-span-2 {
-        grid-column: span 2;
-      }
-    }
-
-    .field label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-input);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input[type="text"]::placeholder {
-      color: var(--text-muted);
-    }
-
-    input[type="text"]:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.14);
-    }
-
-    /* Secciones */
-    .section {
-      margin-bottom: 36px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-    }
-
-    .section-title .code-num {
-      color: var(--accent-steel);
-    }
-
-    .section-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Botones */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      border-color: var(--accent-cyan);
-      color: #ffffff;
-    }
-
-    .btn-primary {
-      background-color: rgba(34, 211, 238, 0.12);
-      border-color: rgba(34, 211, 238, 0.45);
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background-color: rgba(34, 211, 238, 0.2);
-      border-color: var(--accent-cyan);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 11px;
-    }
-
-    .btn-fav.is-fav {
-      border-color: rgba(245, 158, 11, 0.65);
-      background-color: rgba(245, 158, 11, 0.14);
-      color: var(--accent-amber);
-    }
-
-    .btn-danger:hover {
-      border-color: rgba(245, 158, 11, 0.55);
-      color: var(--accent-amber);
-    }
-
-    /* 5 ideas referenciales */
-    .ref-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .ref-card {
+    /* Tarjetas de selección de regalo (Columna Izquierda) */
+    .gift-card {
       position: relative;
       background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-left: 2px solid var(--accent-steel);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      border: 1px solid var(--border-dim);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
     }
 
-    .ref-card:hover {
+    .gift-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      border-radius: 2px;
+      background-color: transparent;
+      transition: background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-2px) translateX(3px);
+      border-color: rgba(0, 240, 255, 0.45);
       background-color: var(--bg-elevated);
-      border-color: var(--border-strong);
-      border-left-color: var(--accent-cyan);
     }
 
-    .ref-card.is-fav {
-      border-left-color: var(--accent-amber);
-    }
-
-    .ref-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .ref-tags {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-input);
-      color: var(--accent-green);
-    }
-
-    .price-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-steel);
-    }
-
-    .ref-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .ref-desc {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .ref-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Formulario y filtros de lista personalizable */
-    .add-form {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .add-form {
-        grid-template-columns: 1.6fr 1fr auto;
-        align-items: center;
-      }
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .filter-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-btn {
-      padding: 5px 10px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-panel);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .filter-btn.active {
-      background-color: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: var(--accent-green);
-    }
-
-    .custom-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-
-    .gift-item {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .gift-item {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .gift-item:hover {
-      border-color: var(--border-strong);
-    }
-
-    .gift-item.is-fav {
-      border-left: 2px solid var(--accent-amber);
-    }
-
-    .gift-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .gift-title {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .gift-note {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .fav-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-amber);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 4px;
-      padding: 1px 6px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    .gift-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .edit-box {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      width: 100%;
-    }
-
-    @media (min-width: 640px) {
-      .edit-box {
-        grid-template-columns: 1.5fr 1fr auto;
-        align-items: center;
-      }
-    }
-
-    .empty-state {
-      background-color: var(--bg-panel);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 24px 16px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Acordeón GitHub Pages */
-    .gh-box {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .gh-trigger {
-      width: 100%;
-      padding: 14px 16px;
-      background: transparent;
-      border: 0;
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .gh-trigger:hover {
+    .gift-card.is-active {
+      transform: translateY(-2px) translateX(4px);
       background-color: var(--bg-elevated);
-      color: var(--text-primary);
+      border-color: rgba(0, 240, 255, 0.72);
+      box-shadow: 0 10px 28px -12px rgba(0, 240, 255, 0.28);
     }
 
-    .gh-trigger .prefix {
-      color: var(--accent-green);
+    .gift-card.is-active::before {
+      background-color: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
     }
 
-    .gh-content {
-      padding: 0 16px 16px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 13px;
-      color: var(--text-secondary);
+    .gift-card.is-fav {
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
-    .gh-steps {
-      margin: 12px 0 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 8px;
+    .gift-card.is-active.is-fav {
+      border-color: rgba(0, 240, 255, 0.78);
     }
 
-    .gh-steps code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-cyan);
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      padding: 1px 6px;
-      border-radius: 4px;
+    /* Marco HUD minimalista para la vitrina de previsualización */
+    .hud-frame {
+      position: relative;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
     }
 
-    /* Toast discreto */
-    .toast-wrap {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .hud-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
       pointer-events: none;
+      z-index: 10;
+    }
+    .hud-tl { top: -1px; left: -1px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+    .hud-tr { top: -1px; right: -1px; border-top: 2px solid var(--green); border-right: 2px solid var(--green); }
+    .hud-bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--green); border-left: 2px solid var(--green); }
+    .hud-br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+
+    /* Animación suave de transición al cambiar de regalo en el preview */
+    @keyframes previewReveal {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.985) translateY(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
-    .toast {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--accent-cyan);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 9px 14px;
-      border-radius: var(--radius);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-      animation: toastIn 0.16s ease-out;
+    .preview-animate {
+      animation: previewReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Botón principal de enlace */
+    .cta-link-btn {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .cta-link-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.26), rgba(16, 185, 129, 0.24));
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Detalles desplegables sin flecha por defecto */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
     }
   </style>
 </head>
-<body>
-  <main class="container">
-    <!-- Encabezado con alias, presupuesto y nota -->
-    <header class="header">
-      <div class="header-top">
+<body class="min-h-screen antialiased selection:bg-cyan-500/20">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- 1. HEADER MINIMALISTA TIPO DOSSIER TÁCTICO -->
+    <header class="border-b border-[#1d2633] pb-6 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
-          <div class="eyebrow"><span>//</span> amigo.secreto // perfil</div>
-          <h1 id="listHeading">Lista de Regalos</h1>
-          <p class="subtitle">Opciones claras y prácticas para no fallar en el intercambio.</p>
+          <div class="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-cyberCyan mb-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyberGreen animate-pulse"></span>
+            <span>SYS.GIFT // PROTOCOLO INTERCAMBIO</span>
+          </div>
+          <h1 class="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            AMIGO SECRETO <span class="text-cyberCyan">//</span> WISHLIST
+          </h1>
+          <p class="font-mono text-xs sm:text-sm text-slate-400 mt-1.5 tracking-wider uppercase">
+            05 OPCIONES DE REFERENCIA <span class="text-slate-600 mx-1">·</span> SELECCIÓN CURADA
+          </p>
         </div>
 
-        <button id="copyAllBtn" type="button" class="btn btn-primary">
-          Copiar lista completa
-        </button>
+        <!-- Botón limpio para copiar resumen y URL -->
+        <div class="flex items-center gap-3">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#141b24] hover:bg-[#19222e] border border-[#283547] hover:border-cyberCyan text-xs sm:text-sm font-mono text-slate-100 transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copiar resumen</span>
+          </button>
+        </div>
       </div>
 
-      <div class="meta-grid">
-        <div class="field">
-          <label for="aliasInput">Nombre o alias</label>
+      <!-- Campos editables discretos persistidos en localStorage -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+        <div class="bg-[#0f141b] border border-[#1d2633] focus-within:border-cyberCyan/60 rounded-lg px-3.5 py-2.5 transition-colors">
+          <label for="recipientInput" class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">
+            Para / Destinatario
+          </label>
           <input
-            id="aliasInput"
+            id="recipientInput"
             type="text"
             maxlength="60"
-            placeholder="Ej. Tomás / Kairo"
+            placeholder="Ej. Tu nombre o alias..."
+            class="w-full bg-transparent text-sm text-white placeholder-slate-600 focus:outline-none"
           />
         </div>
 
-        <div class="field">
-          <label for="budgetInput">Presupuesto de referencia</label>
+        <div class="bg-[#0f141b] border border-[#1d2633] focus-within:border-cyberGreen/60 rounded-lg px-3.5 py-2.5 transition-colors">
+          <label for="budgetInput" class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">
+            Presupuesto referencial
+          </label>
           <input
             id="budgetInput"
             type="text"
             maxlength="60"
-            placeholder="Ej. $15.000 – $25.000 CLP"
-          />
-        </div>
-
-        <div class="field meta-span-2">
-          <label for="noteInput">Nota breve (tallas, gustos o evitar)</label>
-          <input
-            id="noteInput"
-            type="text"
-            maxlength="160"
-            placeholder="Ej. Talla L, tonos oscuros o café; evitar perfumes dulces"
+            placeholder="Ej. ~$20.000 CLP"
+            class="w-full bg-transparent text-sm text-white placeholder-slate-600 focus:outline-none font-mono"
           />
         </div>
       </div>
     </header>
 
-    <!-- 5 ideas referenciales -->
-    <section class="section" aria-labelledby="refTitle">
-      <div class="section-head">
-        <h2 id="refTitle" class="section-title">
-          <span class="code-num">[01]</span> 5 ideas referenciales
-        </h2>
-        <span class="section-meta">base de referencia</span>
-      </div>
+    <!-- 2. VITRINA INTERACTIVA DE PREVISUALIZACIÓN (MASTER-DETAIL) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-      <div id="referenceList" class="ref-list"></div>
-    </section>
-
-    <!-- Lista personalizable interactiva -->
-    <section class="section" aria-labelledby="customTitle">
-      <div class="section-head">
-        <h2 id="customTitle" class="section-title">
-          <span class="code-num">[02]</span> Mi lista personalizada
-        </h2>
-        <span id="counterLabel" class="section-meta">0 elementos</span>
-      </div>
-
-      <form id="addForm" class="add-form" novalidate>
-        <input
-          id="newGiftInput"
-          type="text"
-          maxlength="120"
-          placeholder="Agregar idea de regalo..."
-          aria-label="Nueva idea de regalo"
-        />
-        <input
-          id="newNoteInput"
-          type="text"
-          maxlength="80"
-          placeholder="Detalle o rango (opcional)"
-          aria-label="Detalle o rango de precio opcional"
-        />
-        <button type="submit" class="btn btn-primary">+ Agregar</button>
-      </form>
-
-      <div class="toolbar">
-        <div class="filter-group" role="group" aria-label="Filtrar lista">
-          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
-          <button type="button" class="filter-btn" data-filter="fav">Favoritas</button>
-          <button type="button" class="filter-btn" data-filter="custom">Propias</button>
+      <!-- COLUMNA IZQUIERDA: Lista de los 5 regalos -->
+      <section class="lg:col-span-5 space-y-3" aria-label="Lista de 5 regalos referenciales">
+        <div class="flex items-center justify-between px-1 mb-2">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">
+            [ Índice de opciones ]
+          </span>
+          <span class="font-mono text-[11px] text-slate-500">
+            Pasa el cursor o toca para explorar
+          </span>
         </div>
 
-        <button id="clearNonFavBtn" type="button" class="btn btn-sm btn-danger">
-          Limpiar no favoritas
-        </button>
-      </div>
+        <div id="giftListContainer" class="space-y-3">
+          <!-- Se renderiza dinámicamente desde JS -->
+        </div>
+      </section>
 
-      <ul id="customList" class="custom-list"></ul>
-    </section>
+      <!-- COLUMNA DERECHA: Panel de Previsualización Dinámica (Sticky en escritorio) -->
+      <section id="previewSection" class="lg:col-span-7 lg:sticky lg:top-6" aria-label="Previsualización detallada del regalo">
+        <div class="hud-frame rounded-xl p-5 sm:p-6 overflow-hidden">
+          <!-- Esquinas HUD -->
+          <span class="hud-corner hud-tl"></span>
+          <span class="hud-corner hud-tr"></span>
+          <span class="hud-corner hud-bl"></span>
+          <span class="hud-corner hud-br"></span>
 
-    <!-- Guía sencilla para GitHub Pages -->
-    <section class="section" aria-label="Publicar en GitHub Pages">
-      <div class="gh-box">
-        <button
-          id="ghToggle"
-          type="button"
-          class="gh-trigger"
-          aria-expanded="false"
-          aria-controls="ghPanel"
-        >
-          <span><span class="prefix">&gt;_</span> Cómo subir este <code>index.html</code> a GitHub Pages</span>
-          <span id="ghSign">[+]</span>
-        </button>
+          <div id="previewContent" class="space-y-5">
+            <!-- Barra superior del visor -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2633] pb-3">
+              <div class="flex items-center gap-2">
+                <span id="previewCode" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">
+                  OPT // 01
+                </span>
+                <span id="previewCategory" class="font-mono text-xs text-cyberGreen bg-cyberGreen/10 border border-cyberGreen/30 px-2.5 py-0.5 rounded">
+                  Videojuego PC
+                </span>
+              </div>
 
-        <div id="ghPanel" class="gh-content" hidden>
-          <ol class="gh-steps">
-            <li>Crea un repositorio público en GitHub (por ejemplo <code>amigo-secreto</code>).</li>
-            <li>Sube este archivo con el nombre exacto <code>index.html</code> en la raíz del repositorio.</li>
-            <li>Ve a <strong>Settings &gt; Pages</strong>, en <em>Build and deployment</em> elige <strong>Deploy from a branch</strong>, selecciona <code>main</code> y carpeta <code>/ (root)</code>.</li>
-            <li>Guarda y espera unos minutos; tu enlace quedará en <code>https://tu-usuario.github.io/amigo-secreto/</code>.</li>
+              <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
+                <span>TIENDA:</span>
+                <span id="previewStore" class="text-slate-100 font-semibold">Steam</span>
+              </div>
+            </div>
+
+            <!-- Contenedor visual del producto (Foto real o SVG técnico de respaldo) -->
+            <div class="relative w-full aspect-[16/10] rounded-lg bg-[#090c10] border border-[#1d2633] overflow-hidden flex items-center justify-center group">
+              <img
+                id="previewImage"
+                src=""
+                alt=""
+                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <!-- Respaldo SVG técnico cyberpunk si la imagen local aún no existe o falla -->
+              <div id="previewSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                <!-- SVG inyectado dinámicamente -->
+              </div>
+
+              <!-- Etiqueta flotante de precio referencial -->
+              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-[#090c10]/90 backdrop-blur-sm border border-[#283547] font-mono text-xs sm:text-sm text-cyberCyan shadow-lg">
+                <span class="text-slate-400 text-[11px] mr-1">REF:</span>
+                <span id="previewPrice" class="font-semibold">Ver en Steam</span>
+              </div>
+            </div>
+
+            <!-- Título, descripción y especificaciones -->
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <h2 id="previewTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                  Warhammer 40,000: Space Marine 2
+                </h2>
+                <span id="previewFavPill" class="hidden shrink-0 font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-amber-500/15 text-cyberAmber border border-amber-500/40">
+                  ★ Top Pick
+                </span>
+              </div>
+
+              <p id="previewDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Acción en tercera persona en el universo Warhammer 40K. Campaña cooperativa y combates masivos contra los Tiránidos.
+              </p>
+
+              <!-- Chips de especificaciones clave -->
+              <div id="previewSpecs" class="flex flex-wrap gap-2 pt-1">
+                <!-- Se inyectan chips dinámicamente -->
+              </div>
+            </div>
+
+            <!-- Pie de acción con botón limpio sin exponer URL cruda -->
+            <div class="pt-4 border-t border-[#1d2633] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="font-mono text-xs text-slate-400 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+                <span>Enlace verificado · Abre en nueva pestaña</span>
+              </div>
+
+              <a
+                id="previewLinkBtn"
+                href="https://store.steampowered.com/app/2183900/Warhammer_40000_Space_Marine_2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-link-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-mono text-sm font-semibold tracking-wide text-center"
+              >
+                <span>Ver producto</span>
+                <span aria-hidden="true" class="text-cyberCyan">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. GUÍA COLAPSABLE PARA GITHUB PAGES AL PIE DE PÁGINA -->
+    <footer class="mt-12 pt-6 border-t border-[#1d2633]">
+      <details class="group bg-[#0f141b] border border-[#1d2633] rounded-lg overflow-hidden">
+        <summary class="flex items-center justify-between gap-4 px-4 py-3.5 cursor-pointer font-mono text-xs text-slate-400 hover:text-slate-200 transition-colors">
+          <div class="flex items-center gap-2">
+            <span class="text-cyberGreen">&gt;_</span>
+            <span>Cómo publicar esta página con las fotos en GitHub Pages (3 pasos)</span>
+          </div>
+          <span class="text-cyberCyan group-open:rotate-45 transition-transform duration-200 text-base leading-none">+</span>
+        </summary>
+
+        <div class="px-4 pb-4 pt-2 border-t border-[#1d2633] text-xs sm:text-sm text-slate-300 space-y-2.5">
+          <ol class="list-decimal list-inside space-y-2 leading-relaxed">
+            <li>
+              Crea un repositorio público en GitHub (por ejemplo <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">amigo-secreto</code>).
+            </li>
+            <li>
+              Sube este archivo como <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">index.html</code> en la raíz del repositorio junto con las 4 imágenes de Mercado Libre nombradas exactamente:
+              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo2.jpg</code>,
+              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo3.jpg</code>,
+              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo4.jpg</code> y
+              <code class="font-mono text-cyberGreen bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">regalo5.jpg</code>.
+            </li>
+            <li>
+              Ve a <strong class="text-white">Settings &gt; Pages</strong>, selecciona <strong class="text-white">Deploy from a branch</strong>, elige la rama <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">main</code> y carpeta <code class="font-mono text-cyberCyan bg-[#090c10] px-1.5 py-0.5 rounded border border-[#1d2633]">/ (root)</code>. Guarda y en un par de minutos tendrás tu link listo.
+            </li>
           </ol>
         </div>
-      </div>
-    </section>
-  </main>
+      </details>
+    </footer>
+  </div>
 
-  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+  <!-- Notificación Toast no intrusiva -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'amigo_secreto_cyber_v1';
+      var STORAGE_KEY = 'amigo_secreto_vitrina_cyber_v1';
 
-      var REFERENCE_IDEAS = [
+      // Datos exactos de los 5 regalos referenciales
+      var GIFTS = [
         {
-          id: 'ref-1',
-          category: 'Escritorio / Tech',
-          price: '$10.000 – $22.000',
-          title: 'Mousepad XL oscuro o soporte metálico para audífonos',
-          description: 'Superficie de tela negra/grafito o soporte sobrio para mantener ordenado el setup.'
+          id: 'gift-01',
+          num: '01',
+          title: 'Warhammer 40,000: Space Marine 2',
+          category: 'Videojuego PC',
+          store: 'Steam',
+          price: 'Ver en Steam',
+          link: 'https://store.steampowered.com/app/2183900/Warhammer_40000_Space_Marine_2/',
+          image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg',
+          localHint: '',
+          description: 'Acción en tercera persona en el universo Warhammer 40K. Campaña cooperativa y combates masivos contra los Tiránidos.',
+          specs: ['PC / Steam', 'Acción 3ra Persona', 'Campaña Co-op & PvP'],
+          svgType: 'game'
         },
         {
-          id: 'ref-2',
-          category: 'Bebestibles',
-          price: '$8.000 – $18.000',
-          title: 'Termo o vaso térmico de acero inoxidable negro',
-          description: 'Ideal para café, té o agua fría en el trabajo o trayectos diarios.'
+          id: 'gift-02',
+          num: '02',
+          title: 'Secador de Zapatos Eléctrico Portátil',
+          category: 'Utilidad / Hogar',
+          store: 'Mercado Libre',
+          price: '~$19.420 CLP',
+          link: 'https://meli.la/2k3bsWU',
+          image: 'regalo2.jpg',
+          localHint: 'Sube regalo2.jpg al repositorio para ver la foto del producto',
+          description: 'Secador plegable y portátil (130W, 220V) con timer ajustable, temperatura máxima de 48°C y efecto desodorante.',
+          specs: ['130W · 220V', 'Timer ajustable · Máx 48°C', 'Plegable y desodorante'],
+          svgType: 'dryer'
         },
         {
-          id: 'ref-3',
-          category: 'Lectura',
-          price: '$12.000 – $25.000',
-          title: 'Novela gráfica, sci-fi o libro técnico / ensayo',
-          description: 'Historias de ciencia ficción, cyberpunk, misterio o algún tema de interés.'
+          id: 'gift-03',
+          num: '03',
+          title: 'Juego de Mesa Chao Pescao!',
+          category: 'Juego de Mesa',
+          store: 'Mercado Libre',
+          price: '~$17.991 CLP',
+          link: 'https://meli.la/2xnonzD',
+          image: 'regalo3.jpg',
+          localHint: 'Sube regalo3.jpg al repositorio para ver la foto del producto',
+          description: 'Juego party de deducción rápida de Big Potato Games para 4 a 10 jugadores. Ideal para previas y juntas con amigos.',
+          specs: ['4 a 10 jugadores', 'Big Potato Games', 'Party / Deducción rápida'],
+          svgType: 'boardgame'
         },
         {
-          id: 'ref-4',
-          category: 'Uso diario',
-          price: '$7.000 – $16.000',
-          title: 'Billetera minimalista / tarjetero o llavero de metal',
-          description: 'Formato compacto, resistente y en tonos oscuros o metálicos.'
+          id: 'gift-04',
+          num: '04',
+          title: 'Bandas Elásticas Resistencia Fitness Gaccoa',
+          category: 'Entrenamiento',
+          store: 'Mercado Libre',
+          price: '~$16.140 CLP',
+          link: 'https://meli.la/2gPYWTV',
+          image: 'regalo4.jpg',
+          localHint: 'Sube regalo4.jpg al repositorio para ver la foto del producto',
+          description: 'Set completo Gac-101197 con bandas de distintos niveles (2 kg a 57 kg), manillas acolchadas, mosquetones metálicos y anclaje.',
+          specs: ['Resistencia 2 kg a 57 kg', 'Manillas + mosquetones', 'Anclaje para puerta'],
+          svgType: 'fitness'
         },
         {
-          id: 'ref-5',
-          category: 'Vestuario / Detalle',
-          price: '$8.000 – $18.000',
-          title: 'Gorro beanie o calcetines térmicos / con diseño sobrio',
-          description: 'Prácticos para días fríos; mejor en negro, gris carbón, azul acero o verde oscuro.'
+          id: 'gift-05',
+          num: '05',
+          title: 'Audífonos Anker Soundcore P20i',
+          category: 'Audio / Tech',
+          store: 'Mercado Libre',
+          price: '~$18.990 CLP',
+          link: 'https://meli.la/2m4xvqY',
+          image: 'regalo5.jpg',
+          localHint: 'Sube regalo5.jpg al repositorio para ver la foto del producto',
+          description: 'Audífonos True Wireless Bluetooth 5.3 color negro. Drivers de 10 mm con BassUp, 30h de batería, app con EQ y resistencia IPX5.',
+          specs: ['Bluetooth 5.3 · 30h batería', 'Drivers 10 mm BassUp', 'Resistencia IPX5 · App EQ'],
+          svgType: 'earbuds'
         }
       ];
 
+      // Estado persistente
       var state = {
-        alias: '',
-        budget: '',
-        note: '',
-        filter: 'all',
-        editingId: null,
-        items: [
-          {
-            id: 'item-1',
-            title: 'Café en grano o molido de especialidad',
-            note: 'Tueste medio o oscuro',
-            fav: true,
-            fromRef: false
-          },
-          {
-            id: 'item-2',
-            title: 'Cuaderno cuadriculado o de puntos tapa dura',
-            note: 'Tamaño A5 o B5',
-            fav: false,
-            fromRef: false
-          }
-        ]
+        recipient: '',
+        budget: '~$20.000 CLP',
+        activeIndex: 0,
+        favoriteId: 'gift-01'
       };
 
+      // Referencias DOM
       var els = {
-        listHeading: document.getElementById('listHeading'),
-        aliasInput: document.getElementById('aliasInput'),
+        recipientInput: document.getElementById('recipientInput'),
         budgetInput: document.getElementById('budgetInput'),
-        noteInput: document.getElementById('noteInput'),
-        referenceList: document.getElementById('referenceList'),
-        addForm: document.getElementById('addForm'),
-        newGiftInput: document.getElementById('newGiftInput'),
-        newNoteInput: document.getElementById('newNoteInput'),
-        customList: document.getElementById('customList'),
-        counterLabel: document.getElementById('counterLabel'),
-        copyAllBtn: document.getElementById('copyAllBtn'),
-        clearNonFavBtn: document.getElementById('clearNonFavBtn'),
-        ghToggle: document.getElementById('ghToggle'),
-        ghPanel: document.getElementById('ghPanel'),
-        ghSign: document.getElementById('ghSign'),
-        toastWrap: document.getElementById('toastWrap')
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        giftListContainer: document.getElementById('giftListContainer'),
+        previewSection: document.getElementById('previewSection'),
+        previewContent: document.getElementById('previewContent'),
+        previewCode: document.getElementById('previewCode'),
+        previewCategory: document.getElementById('previewCategory'),
+        previewStore: document.getElementById('previewStore'),
+        previewImage: document.getElementById('previewImage'),
+        previewSvgFallback: document.getElementById('previewSvgFallback'),
+        previewPrice: document.getElementById('previewPrice'),
+        previewTitle: document.getElementById('previewTitle'),
+        previewFavPill: document.getElementById('previewFavPill'),
+        previewDescription: document.getElementById('previewDescription'),
+        previewSpecs: document.getElementById('previewSpecs'),
+        previewLinkBtn: document.getElementById('previewLinkBtn'),
+        toastContainer: document.getElementById('toastContainer')
       };
 
-      function makeId(prefix) {
-        return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-      }
-
-      function showToast(msg) {
-        if (!els.toastWrap) return;
-        var el = document.createElement('div');
-        el.className = 'toast';
-        el.textContent = msg;
-        els.toastWrap.appendChild(el);
-        setTimeout(function () {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.16s ease';
-          setTimeout(function () {
-            if (el.parentNode) el.parentNode.removeChild(el);
-          }, 170);
-        }, 2100);
-      }
-
-      function copyToClipboard(text, successMsg) {
-        if (!text) return;
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(
-            function () { showToast(successMsg || 'Copiado'); },
-            function () { fallbackCopy(text, successMsg); }
-          );
-        } else {
-          fallbackCopy(text, successMsg);
+      // Ilustraciones SVG técnicas estilo cyberpunk para respaldo limpio
+      function getCyberSvgMarkup(type) {
+        switch (type) {
+          case 'game':
+            return (
+              '<svg class="w-28 h-28 text-cyberCyan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">' +
+                '<rect x="18" y="36" width="84" height="48" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
+                '<path d="M38 52v16M30 60h16" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>' +
+                '<circle cx="80" cy="54" r="3.5" fill="#00f0ff"/>' +
+                '<circle cx="89" cy="62" r="3.5" fill="#10b981"/>' +
+                '<circle cx="71" cy="62" r="3.5" fill="#f59e0b"/>' +
+                '<circle cx="80" cy="70" r="3.5" fill="#00f0ff"/>' +
+                '<path d="M48 24h24l4 12H44l4-12z" stroke="#64748b"/>' +
+              '</svg>'
+            );
+          case 'dryer':
+            return (
+              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+                '<rect x="28" y="76" width="64" height="22" rx="6" stroke="#00f0ff" fill="rgba(0,240,255,0.06)"/>' +
+                '<path d="M42 76V36c0-5 4-9 9-9h2v49" stroke="#10b981"/>' +
+                '<path d="M78 76V36c0-5-4-9-9-9h-2v49" stroke="#10b981"/>' +
+                '<path d="M35 44h10M75 44h10M35 54h10M75 54h10" stroke="#00f0ff" stroke-linecap="round"/>' +
+                '<circle cx="60" cy="87" r="5" stroke="#f59e0b"/>' +
+              '</svg>'
+            );
+          case 'boardgame':
+            return (
+              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+                '<rect x="26" y="20" width="68" height="80" rx="8" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
+                '<path d="M42 54c12-12 28-12 40 0-12 12-28 12-40 0z" stroke="#10b981" fill="rgba(16,185,129,0.1)"/>' +
+                '<path d="M82 54l10-8v16l-10-8z" stroke="#10b981"/>' +
+                '<circle cx="52" cy="52" r="2.5" fill="#f59e0b"/>' +
+                '<path d="M38 78h44M38 86h28" stroke="#64748b" stroke-linecap="round"/>' +
+              '</svg>'
+            );
+          case 'fitness':
+            return (
+              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.8">' +
+                '<ellipse cx="42" cy="56" rx="14" ry="28" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
+                '<ellipse cx="78" cy="56" rx="14" ry="28" stroke="#10b981" fill="rgba(16,185,129,0.05)"/>' +
+                '<path d="M26 92h22M72 92h22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M37 84v8M83 84v8" stroke="#94a3b8"/>' +
+              '</svg>'
+            );
+          default:
+            return (
+              '<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
+                '<rect x="30" y="64" width="60" height="34" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
+                '<path d="M30 78h60" stroke="#1e293b"/>' +
+                '<circle cx="46" cy="38" r="10" stroke="#10b981" fill="rgba(16,185,129,0.08)"/>' +
+                '<path d="M46 48v12" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>' +
+                '<circle cx="74" cy="38" r="10" stroke="#10b981" fill="rgba(16,185,129,0.08)"/>' +
+                '<path d="M74 48v12" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>' +
+                '<circle cx="60" cy="86" r="2.5" fill="#f59e0b"/>' +
+              '</svg>'
+            );
         }
       }
 
-      function fallbackCopy(text, successMsg) {
+      // Notificación Toast
+      function showToast(message) {
+        if (!els.toastContainer) return;
+        var toast = document.createElement('div');
+        toast.className = 'px-4 py-2.5 rounded-lg bg-[#141b24] border border-cyberCyan/70 text-xs font-mono text-white shadow-xl transition-opacity duration-200';
+        toast.textContent = message;
+        els.toastContainer.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 220);
+        }, 2200);
+      }
+
+      // Copiar al portapapeles con fallback compatible en iframes y GitHub Pages
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(okMsg); },
+            function () { fallbackCopy(text, okMsg); }
+          );
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
         try {
           var ta = document.createElement('textarea');
           ta.value = text;
@@ -834,500 +596,271 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast(successMsg || 'Copiado');
+          showToast(okMsg);
         } catch (err) {
           showToast('No se pudo copiar automáticamente');
         }
       }
 
+      // Cargar y guardar preferencias en localStorage
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
-          var parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return;
-
-          if (typeof parsed.alias === 'string') state.alias = parsed.alias;
-          if (typeof parsed.budget === 'string') state.budget = parsed.budget;
-          if (typeof parsed.note === 'string') state.note = parsed.note;
-          if (parsed.filter === 'all' || parsed.filter === 'fav' || parsed.filter === 'custom') {
-            state.filter = parsed.filter;
-          }
-          if (Array.isArray(parsed.items)) {
-            state.items = parsed.items
-              .filter(function (it) { return it && typeof it.title === 'string' && it.title.trim().length > 0; })
-              .map(function (it) {
-                return {
-                  id: typeof it.id === 'string' && it.id ? it.id : makeId('item'),
-                  title: it.title.trim(),
-                  note: typeof it.note === 'string' ? it.note.trim() : '',
-                  fav: Boolean(it.fav),
-                  fromRef: Boolean(it.fromRef)
-                };
-              });
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== 'object') return;
+          if (typeof data.recipient === 'string') state.recipient = data.recipient;
+          if (typeof data.budget === 'string') state.budget = data.budget;
+          if (typeof data.favoriteId === 'string') state.favoriteId = data.favoriteId;
+          if (typeof data.activeIndex === 'number' && data.activeIndex >= 0 && data.activeIndex < GIFTS.length) {
+            state.activeIndex = data.activeIndex;
           }
         } catch (err) {
-          // Si localStorage no está disponible o los datos están corruptos, se mantiene el estado inicial
+          // Ignorar errores de almacenamiento
         }
       }
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            alias: state.alias,
+            recipient: state.recipient,
             budget: state.budget,
-            note: state.note,
-            filter: state.filter,
-            items: state.items
+            favoriteId: state.favoriteId,
+            activeIndex: state.activeIndex
           }));
         } catch (err) {
-          // Ignorar errores de cuota o modo privado restrictivo
+          // Ignorar errores de cuota o modo privado
         }
       }
 
-      function syncHeader() {
-        var cleanAlias = state.alias.trim();
-        els.listHeading.textContent = cleanAlias
-          ? 'Lista de Regalos — ' + cleanAlias
-          : 'Lista de Regalos';
-      }
+      // Renderizar tarjetas de la columna izquierda
+      function renderGiftList() {
+        els.giftListContainer.innerHTML = '';
 
-      function isRefFav(refTitle) {
-        return state.items.some(function (it) {
-          return it.fav && it.title.toLowerCase() === refTitle.toLowerCase();
-        });
-      }
-
-      function renderReference() {
-        els.referenceList.innerHTML = '';
-
-        REFERENCE_IDEAS.forEach(function (idea, idx) {
-          var favActive = isRefFav(idea.title);
+        GIFTS.forEach(function (gift, index) {
+          var isActive = index === state.activeIndex;
+          var isFav = gift.id === state.favoriteId;
 
           var card = document.createElement('article');
-          card.className = 'ref-card' + (favActive ? ' is-fav' : '');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-pressed', String(isActive));
+          card.className =
+            'gift-card rounded-xl p-4 cursor-pointer select-none focus:outline-none focus:ring-1 focus:ring-cyberCyan ' +
+            (isActive ? 'is-active ' : '') +
+            (isFav ? 'is-fav' : '');
 
-          var top = document.createElement('div');
-          top.className = 'ref-top';
+          // Fila superior: número, tienda y botón favorito
+          var topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2 mb-1.5';
 
-          var tags = document.createElement('div');
-          tags.className = 'ref-tags';
+          var leftMeta = document.createElement('div');
+          leftMeta.className = 'flex items-center gap-2';
 
-          var numSpan = document.createElement('span');
-          numSpan.className = 'mono';
-          numSpan.style.fontSize = '12px';
-          numSpan.style.color = 'var(--text-muted)';
-          numSpan.textContent = '0' + (idx + 1);
+          var numBadge = document.createElement('span');
+          numBadge.className = 'font-mono text-xs font-bold ' + (isActive ? 'text-cyberCyan' : 'text-slate-500');
+          numBadge.textContent = gift.num;
 
-          var catSpan = document.createElement('span');
-          catSpan.className = 'tag';
-          catSpan.textContent = idea.category;
+          var dotSep = document.createElement('span');
+          dotSep.className = 'text-slate-600 text-xs';
+          dotSep.textContent = '//';
 
-          var priceSpan = document.createElement('span');
-          priceSpan.className = 'price-pill';
-          priceSpan.textContent = idea.price;
+          var storeBadge = document.createElement('span');
+          storeBadge.className = 'font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#090c10] border border-[#1d2633] text-slate-300';
+          storeBadge.textContent = gift.store;
 
-          tags.appendChild(numSpan);
-          tags.appendChild(catSpan);
-          tags.appendChild(priceSpan);
-          top.appendChild(tags);
+          leftMeta.appendChild(numBadge);
+          leftMeta.appendChild(dotSep);
+          leftMeta.appendChild(storeBadge);
 
+          // Botón discreto de Top Pick / Favorito
+          var favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.title = isFav ? 'Tu favorito principal' : 'Marcar como favorito';
+          favBtn.setAttribute('aria-label', isFav ? 'Favorito seleccionado' : 'Marcar como favorito');
+          favBtn.className =
+            'inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] border transition-colors cursor-pointer ' +
+            (isFav
+              ? 'bg-amber-500/15 border-amber-500/50 text-cyberAmber'
+              : 'bg-transparent border-transparent text-slate-500 hover:text-cyberAmber hover:border-amber-500/30');
+          favBtn.textContent = isFav ? '★ Top Pick' : '☆';
+
+          favBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            state.favoriteId = (state.favoriteId === gift.id) ? '' : gift.id;
+            saveState();
+            renderGiftList();
+            renderPreview(false);
+            if (state.favoriteId === gift.id) {
+              showToast('Marcado como Top Pick: ' + gift.title);
+            }
+          });
+
+          topRow.appendChild(leftMeta);
+          topRow.appendChild(favBtn);
+
+          // Título del producto
           var titleEl = document.createElement('h3');
-          titleEl.className = 'ref-title';
-          titleEl.textContent = idea.title;
+          titleEl.className = 'text-sm sm:text-base font-semibold leading-snug ' + (isActive ? 'text-white' : 'text-slate-200');
+          titleEl.textContent = gift.title;
 
-          var descEl = document.createElement('p');
-          descEl.className = 'ref-desc';
-          descEl.textContent = idea.description;
+          // Pie de tarjeta: categoría + precio referencial
+          var bottomRow = document.createElement('div');
+          bottomRow.className = 'flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#1d2633]/70 font-mono text-[11px]';
 
-          var actions = document.createElement('div');
-          actions.className = 'ref-actions';
+          var catEl = document.createElement('span');
+          catEl.className = 'text-cyberGreen';
+          catEl.textContent = gift.category;
 
-          var addBtn = document.createElement('button');
-          addBtn.type = 'button';
-          addBtn.className = 'btn btn-sm btn-primary';
-          addBtn.textContent = '+ Agregar a mi lista';
-          addBtn.addEventListener('click', function () {
-            state.items.unshift({
-              id: makeId('item'),
-              title: idea.title,
-              note: idea.price + ' · ' + idea.category,
-              fav: false,
-              fromRef: true
-            });
-            saveState();
-            renderCustomList();
-            showToast('Idea agregada a tu lista');
-          });
+          var priceEl = document.createElement('span');
+          priceEl.className = 'text-slate-400';
+          priceEl.textContent = gift.price;
 
-          var favBtn = document.createElement('button');
-          favBtn.type = 'button';
-          favBtn.className = 'btn btn-sm btn-fav' + (favActive ? ' is-fav' : '');
-          favBtn.textContent = favActive ? '★ Favorita' : '☆ Favorita';
-          favBtn.addEventListener('click', function () {
-            var existing = state.items.find(function (it) {
-              return it.title.toLowerCase() === idea.title.toLowerCase();
-            });
-            if (existing) {
-              existing.fav = !existing.fav;
-            } else {
-              state.items.unshift({
-                id: makeId('item'),
-                title: idea.title,
-                note: idea.price + ' · ' + idea.category,
-                fav: true,
-                fromRef: true
-              });
-            }
-            saveState();
-            renderReference();
-            renderCustomList();
-            showToast('Preferencia actualizada');
-          });
+          bottomRow.appendChild(catEl);
+          bottomRow.appendChild(priceEl);
 
-          var copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn btn-sm';
-          copyBtn.textContent = 'Copiar idea';
-          copyBtn.addEventListener('click', function () {
-            var text = idea.title + ' [' + idea.category + ' | ' + idea.price + '] — ' + idea.description;
-            copyToClipboard(text, 'Idea referencial copiada');
-          });
-
-          actions.appendChild(addBtn);
-          actions.appendChild(favBtn);
-          actions.appendChild(copyBtn);
-
-          card.appendChild(top);
+          card.appendChild(topRow);
           card.appendChild(titleEl);
-          card.appendChild(descEl);
-          card.appendChild(actions);
+          card.appendChild(bottomRow);
 
-          els.referenceList.appendChild(card);
-        });
-      }
-
-      function getFilteredItems() {
-        return state.items.filter(function (it) {
-          if (state.filter === 'fav') return it.fav;
-          if (state.filter === 'custom') return !it.fromRef;
-          return true;
-        });
-      }
-
-      function updateFilterButtons() {
-        var btns = document.querySelectorAll('.filter-btn');
-        btns.forEach(function (btn) {
-          var isActive = btn.getAttribute('data-filter') === state.filter;
-          btn.classList.toggle('active', isActive);
-        });
-      }
-
-      function renderCustomList() {
-        updateFilterButtons();
-
-        var total = state.items.length;
-        var favCount = state.items.filter(function (x) { return x.fav; }).length;
-        els.counterLabel.textContent = total + (total === 1 ? ' idea' : ' ideas') + ' · ' + favCount + ' fav';
-
-        var visible = getFilteredItems();
-        els.customList.innerHTML = '';
-
-        if (visible.length === 0) {
-          var empty = document.createElement('li');
-          empty.className = 'empty-state';
-          empty.textContent = state.filter === 'fav'
-            ? 'No tienes ideas marcadas como favoritas todavía.'
-            : state.filter === 'custom'
-              ? 'No tienes ideas propias agregadas manualmente.'
-              : 'Tu lista está vacía. Agrega una idea arriba o usa alguna de las 5 referencias.';
-          els.customList.appendChild(empty);
-          return;
-        }
-
-        visible.forEach(function (item) {
-          var li = document.createElement('li');
-          li.className = 'gift-item' + (item.fav ? ' is-fav' : '');
-
-          if (state.editingId === item.id) {
-            var editBox = document.createElement('div');
-            editBox.className = 'edit-box';
-
-            var titleEdit = document.createElement('input');
-            titleEdit.type = 'text';
-            titleEdit.maxLength = 120;
-            titleEdit.value = item.title;
-            titleEdit.setAttribute('aria-label', 'Editar nombre del regalo');
-
-            var noteEdit = document.createElement('input');
-            noteEdit.type = 'text';
-            noteEdit.maxLength = 80;
-            noteEdit.value = item.note;
-            noteEdit.placeholder = 'Detalle o rango (opcional)';
-            noteEdit.setAttribute('aria-label', 'Editar detalle del regalo');
-
-            var saveActions = document.createElement('div');
-            saveActions.className = 'gift-actions';
-
-            var saveBtn = document.createElement('button');
-            saveBtn.type = 'button';
-            saveBtn.className = 'btn btn-sm btn-primary';
-            saveBtn.textContent = 'Guardar';
-
-            var cancelBtn = document.createElement('button');
-            cancelBtn.type = 'button';
-            cancelBtn.className = 'btn btn-sm';
-            cancelBtn.textContent = 'Cancelar';
-
-            function commitEdit() {
-              var nextTitle = titleEdit.value.trim();
-              if (!nextTitle) {
-                showToast('Escribe el nombre del regalo');
-                titleEdit.focus();
-                return;
-              }
-              item.title = nextTitle;
-              item.note = noteEdit.value.trim();
-              state.editingId = null;
-              saveState();
-              renderReference();
-              renderCustomList();
-              showToast('Idea actualizada');
+          // Interacción fluida al pasar el cursor (hover / mouseenter)
+          card.addEventListener('mouseenter', function () {
+            if (state.activeIndex !== index) {
+              selectGift(index, false);
             }
-
-            saveBtn.addEventListener('click', commitEdit);
-            cancelBtn.addEventListener('click', function () {
-              state.editingId = null;
-              renderCustomList();
-            });
-
-            titleEdit.addEventListener('keydown', function (ev) {
-              if (ev.key === 'Enter') {
-                ev.preventDefault();
-                commitEdit();
-              } else if (ev.key === 'Escape') {
-                state.editingId = null;
-                renderCustomList();
-              }
-            });
-
-            noteEdit.addEventListener('keydown', function (ev) {
-              if (ev.key === 'Enter') {
-                ev.preventDefault();
-                commitEdit();
-              } else if (ev.key === 'Escape') {
-                state.editingId = null;
-                renderCustomList();
-              }
-            });
-
-            saveActions.appendChild(saveBtn);
-            saveActions.appendChild(cancelBtn);
-
-            editBox.appendChild(titleEdit);
-            editBox.appendChild(noteEdit);
-            editBox.appendChild(saveActions);
-            li.appendChild(editBox);
-            els.customList.appendChild(li);
-            return;
-          }
-
-          var main = document.createElement('div');
-          main.className = 'gift-main';
-
-          var textWrap = document.createElement('div');
-
-          var titleSpan = document.createElement('span');
-          titleSpan.className = 'gift-title';
-          titleSpan.textContent = item.title;
-
-          textWrap.appendChild(titleSpan);
-
-          if (item.fav) {
-            var badge = document.createElement('span');
-            badge.className = 'fav-badge';
-            badge.textContent = 'Favorita';
-            textWrap.appendChild(badge);
-          }
-
-          if (item.note) {
-            var noteSpan = document.createElement('span');
-            noteSpan.className = 'gift-note';
-            noteSpan.textContent = item.note;
-            textWrap.appendChild(noteSpan);
-          }
-
-          main.appendChild(textWrap);
-
-          var actions = document.createElement('div');
-          actions.className = 'gift-actions';
-
-          var favBtn = document.createElement('button');
-          favBtn.type = 'button';
-          favBtn.className = 'btn btn-sm btn-fav' + (item.fav ? ' is-fav' : '');
-          favBtn.textContent = item.fav ? '★ Favorita' : '☆ Favorita';
-          favBtn.addEventListener('click', function () {
-            item.fav = !item.fav;
-            saveState();
-            renderReference();
-            renderCustomList();
           });
 
-          var editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'btn btn-sm';
-          editBtn.textContent = 'Editar';
-          editBtn.addEventListener('click', function () {
-            state.editingId = item.id;
-            renderCustomList();
+          // Interacción al hacer clic o tap (en móvil hace scroll suave hacia el visor si queda abajo)
+          card.addEventListener('click', function () {
+            selectGift(index, window.innerWidth < 1024);
           });
 
-          var delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-sm btn-danger';
-          delBtn.textContent = 'Eliminar';
-          delBtn.addEventListener('click', function () {
-            state.items = state.items.filter(function (x) { return x.id !== item.id; });
-            if (state.editingId === item.id) state.editingId = null;
-            saveState();
-            renderReference();
-            renderCustomList();
-            showToast('Idea eliminada');
+          // Accesibilidad con teclado
+          card.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectGift(index, window.innerWidth < 1024);
+            }
           });
 
-          actions.appendChild(favBtn);
-          actions.appendChild(editBtn);
-          actions.appendChild(delBtn);
-
-          li.appendChild(main);
-          li.appendChild(actions);
-          els.customList.appendChild(li);
+          els.giftListContainer.appendChild(card);
         });
       }
 
-      function buildPlainTextList() {
-        var lines = [];
-        var alias = state.alias.trim();
-        var budget = state.budget.trim();
-        var note = state.note.trim();
+      // Actualizar panel derecho de previsualización
+      function renderPreview(animate) {
+        var gift = GIFTS[state.activeIndex] || GIFTS[0];
+        var isFav = gift.id === state.favoriteId;
 
-        lines.push('LISTA DE AMIGO SECRETO' + (alias ? ' — ' + alias : ''));
-        if (budget) lines.push('Presupuesto de referencia: ' + budget);
-        if (note) lines.push('Nota: ' + note);
-
-        lines.push('');
-        lines.push('MI LISTA:');
-        if (state.items.length === 0) {
-          lines.push('- (Sin elementos agregados)');
-        } else {
-          state.items.forEach(function (it) {
-            var star = it.fav ? '[★ FAV] ' : '[ ] ';
-            var detail = it.note ? ' (' + it.note + ')' : '';
-            lines.push(star + it.title + detail);
-          });
+        if (animate && els.previewContent) {
+          els.previewContent.classList.remove('preview-animate');
+          void els.previewContent.offsetWidth;
+          els.previewContent.classList.add('preview-animate');
         }
 
-        lines.push('');
-        lines.push('5 IDEAS REFERENCIALES:');
-        REFERENCE_IDEAS.forEach(function (ref, i) {
-          lines.push((i + 1) + '. ' + ref.title + ' — ' + ref.category + ' (' + ref.price + ')');
+        els.previewCode.textContent = 'OPT // ' + gift.num;
+        els.previewCategory.textContent = gift.category;
+        els.previewStore.textContent = gift.store;
+        els.previewPrice.textContent = gift.price;
+        els.previewTitle.textContent = gift.title;
+        els.previewDescription.textContent = gift.description;
+        els.previewLinkBtn.href = gift.link;
+
+        if (isFav) {
+          els.previewFavPill.classList.remove('hidden');
+        } else {
+          els.previewFavPill.classList.add('hidden');
+        }
+
+        // Renderizar chips de especificaciones
+        els.previewSpecs.innerHTML = '';
+        gift.specs.forEach(function (spec) {
+          var chip = document.createElement('span');
+          chip.className = 'font-mono text-[11px] px-2.5 py-1 rounded bg-[#090c10] border border-[#1d2633] text-slate-300';
+          chip.textContent = spec;
+          els.previewSpecs.appendChild(chip);
         });
+
+        // Cargar imagen del producto con fallback automático limpio
+        els.previewSvgFallback.classList.add('hidden');
+        els.previewImage.classList.remove('hidden');
+        els.previewImage.alt = gift.title;
+
+        els.previewImage.onerror = function () {
+          els.previewImage.classList.add('hidden');
+          els.previewSvgFallback.classList.remove('hidden');
+          els.previewSvgFallback.innerHTML =
+            getCyberSvgMarkup(gift.svgType) +
+            '<span class="mt-2 font-mono text-xs text-slate-300">' + gift.title + '</span>' +
+            (gift.localHint
+              ? '<span class="mt-1 font-mono text-[11px] text-slate-500">' + gift.localHint + '</span>'
+              : '');
+        };
+
+        els.previewImage.src = gift.image;
+      }
+
+      function selectGift(index, scrollToPreview) {
+        state.activeIndex = index;
+        saveState();
+        renderGiftList();
+        renderPreview(true);
+
+        if (scrollToPreview && els.previewSection) {
+          els.previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // Generar texto limpio para compartir por WhatsApp / Discord / Slack
+      function buildSummaryText() {
+        var lines = [];
+        var who = state.recipient.trim();
+        var budget = state.budget.trim();
+
+        lines.push('AMIGO SECRETO // WISHLIST' + (who ? ' — ' + who : ''));
+        if (budget) {
+          lines.push('Presupuesto referencial: ' + budget);
+        }
+        lines.push('');
+        lines.push('05 OPCIONES DE REFERENCIA:');
+
+        GIFTS.forEach(function (g) {
+          var favMark = g.id === state.favoriteId ? ' [★ TOP PICK]' : '';
+          lines.push(g.num + '. ' + g.title + ' (' + g.store + ' · ' + g.price + ')' + favMark);
+          lines.push('   Link: ' + g.link);
+        });
+
+        var pageUrl = window.location.href;
+        if (pageUrl && pageUrl.indexOf('http') === 0) {
+          lines.push('');
+          lines.push('Ver vitrina interactiva: ' + pageUrl);
+        }
 
         return lines.join('\n');
       }
 
-      function bindEvents() {
-        els.aliasInput.value = state.alias;
-        els.budgetInput.value = state.budget;
-        els.noteInput.value = state.note;
-        syncHeader();
-
-        els.aliasInput.addEventListener('input', function () {
-          state.alias = els.aliasInput.value;
-          syncHeader();
-          saveState();
-        });
-
-        els.budgetInput.addEventListener('input', function () {
-          state.budget = els.budgetInput.value;
-          saveState();
-        });
-
-        els.noteInput.addEventListener('input', function () {
-          state.note = els.noteInput.value;
-          saveState();
-        });
-
-        els.addForm.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var title = els.newGiftInput.value.trim();
-          var note = els.newNoteInput.value.trim();
-
-          if (!title) {
-            showToast('Escribe una idea de regalo');
-            els.newGiftInput.focus();
-            return;
-          }
-
-          state.items.unshift({
-            id: makeId('item'),
-            title: title,
-            note: note,
-            fav: false,
-            fromRef: false
-          });
-
-          saveState();
-          renderCustomList();
-
-          els.newGiftInput.value = '';
-          els.newNoteInput.value = '';
-          els.newGiftInput.focus();
-          showToast('Agregado a tu lista');
-        });
-
-        document.querySelectorAll('.filter-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var nextFilter = btn.getAttribute('data-filter');
-            if (nextFilter === 'all' || nextFilter === 'fav' || nextFilter === 'custom') {
-              state.filter = nextFilter;
-              saveState();
-              renderCustomList();
-            }
-          });
-        });
-
-        els.clearNonFavBtn.addEventListener('click', function () {
-          var before = state.items.length;
-          state.items = state.items.filter(function (it) { return it.fav; });
-          if (state.items.length === before) {
-            showToast('No hay ideas no favoritas para quitar');
-            return;
-          }
-          state.editingId = null;
-          saveState();
-          renderReference();
-          renderCustomList();
-          showToast('Ideas no favoritas eliminadas');
-        });
-
-        els.copyAllBtn.addEventListener('click', function () {
-          copyToClipboard(buildPlainTextList(), 'Lista completa copiada en texto plano');
-        });
-
-        els.ghToggle.addEventListener('click', function () {
-          var expanded = els.ghToggle.getAttribute('aria-expanded') === 'true';
-          var nextState = !expanded;
-          els.ghToggle.setAttribute('aria-expanded', String(nextState));
-          els.ghPanel.hidden = !nextState;
-          els.ghSign.textContent = nextState ? '[-]' : '[+]';
-        });
-      }
-
+      // Inicialización
       loadState();
-      bindEvents();
-      renderReference();
-      renderCustomList();
+
+      els.recipientInput.value = state.recipient;
+      els.budgetInput.value = state.budget;
+
+      els.recipientInput.addEventListener('input', function () {
+        state.recipient = els.recipientInput.value;
+        saveState();
+      });
+
+      els.budgetInput.addEventListener('input', function () {
+        state.budget = els.budgetInput.value;
+        saveState();
+      });
+
+      els.copySummaryBtn.addEventListener('click', function () {
+        copyText(buildSummaryText(), 'Resumen de los 5 regalos copiado');
+      });
+
+      renderGiftList();
+      renderPreview(false);
     })();
   </script>
 </body>
