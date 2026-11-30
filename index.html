@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto // Lista</title>
+
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-panel: #0d1117;
+      --bg-elevated: #131922;
+      --bg-input: #0a0e14;
+      --border-subtle: #1e2736;
+      --border-strong: #2b384d;
+
+      --text-primary: #e6edf5;
+      --text-secondary: #9aa7b8;
+      --text-muted: #687587;
+
+      --accent-cyan: #22d3ee;
+      --accent-steel: #38bdf8;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+
+      --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      --radius: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.08), transparent 45%),
+        radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.07), transparent 40%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+    }
+
+    ::selection {
+      background: rgba(34, 211, 238, 0.22);
+      color: #ffffff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Cabecera y campos editables */
+    .header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow span {
+      color: var(--accent-green);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .meta-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.14);
+    }
+
+    /* Secciones */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    .section-title .code-num {
+      color: var(--accent-steel);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background-color: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    .btn-fav.is-fav {
+      border-color: rgba(245, 158, 11, 0.65);
+      background-color: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+    }
+
+    .btn-danger:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--accent-amber);
+    }
+
+    /* 5 ideas referenciales */
+    .ref-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-card {
+      position: relative;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent-steel);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ref-card:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+      border-left-color: var(--accent-cyan);
+    }
+
+    .ref-card.is-fav {
+      border-left-color: var(--accent-amber);
+    }
+
+    .ref-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ref-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-input);
+      color: var(--accent-green);
+    }
+
+    .price-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-steel);
+    }
+
+    .ref-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ref-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .ref-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Formulario y filtros de lista personalizable */
+    .add-form {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .add-form {
+        grid-template-columns: 1.6fr 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-panel);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background-color: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--accent-green);
+    }
+
+    .custom-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .gift-item {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .gift-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .gift-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .gift-item.is-fav {
+      border-left: 2px solid var(--accent-amber);
+    }
+
+    .gift-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .gift-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .gift-note {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .fav-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .gift-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .edit-box {
+        grid-template-columns: 1.5fr 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .empty-state {
+      background-color: var(--bg-panel);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Acordeón GitHub Pages */
+    .gh-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .gh-trigger {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gh-trigger:hover {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .gh-trigger .prefix {
+      color: var(--accent-green);
+    }
+
+    .gh-content {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .gh-steps {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .gh-steps code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-cyan);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Toast discreto */
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      animation: toastIn 0.16s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Encabezado con alias, presupuesto y nota -->
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow"><span>//</span> amigo.secreto // perfil</div>
+          <h1 id="listHeading">Lista de Regalos</h1>
+          <p class="subtitle">Opciones claras y prácticas para no fallar en el intercambio.</p>
+        </div>
+
+        <button id="copyAllBtn" type="button" class="btn btn-primary">
+          Copiar lista completa
+        </button>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="aliasInput">Nombre o alias</label>
+          <input
+            id="aliasInput"
+            type="text"
+            maxlength="60"
+            placeholder="Ej. Tomás / Kairo"
+          />
+        </div>
+
+        <div class="field">
+          <label for="budgetInput">Presupuesto de referencia</label>
+          <input
+            id="budgetInput"
+            type="text"
+            maxlength="60"
+            placeholder="Ej. $15.000 – $25.000 CLP"
+          />
+        </div>
+
+        <div class="field meta-span-2">
+          <label for="noteInput">Nota breve (tallas, gustos o evitar)</label>
+          <input
+            id="noteInput"
+            type="text"
+            maxlength="160"
+            placeholder="Ej. Talla L, tonos oscuros o café; evitar perfumes dulces"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- 5 ideas referenciales -->
+    <section class="section" aria-labelledby="refTitle">
+      <div class="section-head">
+        <h2 id="refTitle" class="section-title">
+          <span class="code-num">[01]</span> 5 ideas referenciales
+        </h2>
+        <span class="section-meta">base de referencia</span>
+      </div>
+
+      <div id="referenceList" class="ref-list"></div>
+    </section>
+
+    <!-- Lista personalizable interactiva -->
+    <section class="section" aria-labelledby="customTitle">
+      <div class="section-head">
+        <h2 id="customTitle" class="section-title">
+          <span class="code-num">[02]</span> Mi lista personalizada
+        </h2>
+        <span id="counterLabel" class="section-meta">0 elementos</span>
+      </div>
+
+      <form id="addForm" class="add-form" novalidate>
+        <input
+          id="newGiftInput"
+          type="text"
+          maxlength="120"
+          placeholder="Agregar idea de regalo..."
+          aria-label="Nueva idea de regalo"
+        />
+        <input
+          id="newNoteInput"
+          type="text"
+          maxlength="80"
+          placeholder="Detalle o rango (opcional)"
+          aria-label="Detalle o rango de precio opcional"
+        />
+        <button type="submit" class="btn btn-primary">+ Agregar</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filtrar lista">
+          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="fav">Favoritas</button>
+          <button type="button" class="filter-btn" data-filter="custom">Propias</button>
+        </div>
+
+        <button id="clearNonFavBtn" type="button" class="btn btn-sm btn-danger">
+          Limpiar no favoritas
+        </button>
+      </div>
+
+      <ul id="customList" class="custom-list"></ul>
+    </section>
+
+    <!-- Guía sencilla para GitHub Pages -->
+    <section class="section" aria-label="Publicar en GitHub Pages">
+      <div class="gh-box">
+        <button
+          id="ghToggle"
+          type="button"
+          class="gh-trigger"
+          aria-expanded="false"
+          aria-controls="ghPanel"
+        >
+          <span><span class="prefix">&gt;_</span> Cómo subir este <code>index.html</code> a GitHub Pages</span>
+          <span id="ghSign">[+]</span>
+        </button>
+
+        <div id="ghPanel" class="gh-content" hidden>
+          <ol class="gh-steps">
+            <li>Crea un repositorio público en GitHub (por ejemplo <code>amigo-secreto</code>).</li>
+            <li>Sube este archivo con el nombre exacto <code>index.html</code> en la raíz del repositorio.</li>
+            <li>Ve a <strong>Settings &gt; Pages</strong>, en <em>Build and deployment</em> elige <strong>Deploy from a branch</strong>, selecciona <code>main</code> y carpeta <code>/ (root)</code>.</li>
+            <li>Guarda y espera unos minutos; tu enlace quedará en <code>https://tu-usuario.github.io/amigo-secreto/</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'amigo_secreto_cyber_v1';
+
+      var REFERENCE_IDEAS = [
+        {
+          id: 'ref-1',
+          category: 'Escritorio / Tech',
+          price: '$10.000 – $22.000',
+          title: 'Mousepad XL oscuro o soporte metálico para audífonos',
+          description: 'Superficie de tela negra/grafito o soporte sobrio para mantener ordenado el setup.'
+        },
+        {
+          id: 'ref-2',
+          category: 'Bebestibles',
+          price: '$8.000 – $18.000',
+          title: 'Termo o vaso térmico de acero inoxidable negro',
+          description: 'Ideal para café, té o agua fría en el trabajo o trayectos diarios.'
+        },
+        {
+          id: 'ref-3',
+          category: 'Lectura',
+          price: '$12.000 – $25.000',
+          title: 'Novela gráfica, sci-fi o libro técnico / ensayo',
+          description: 'Historias de ciencia ficción, cyberpunk, misterio o algún tema de interés.'
+        },
+        {
+          id: 'ref-4',
+          category: 'Uso diario',
+          price: '$7.000 – $16.000',
+          title: 'Billetera minimalista / tarjetero o llavero de metal',
+          description: 'Formato compacto, resistente y en tonos oscuros o metálicos.'
+        },
+        {
+          id: 'ref-5',
+          category: 'Vestuario / Detalle',
+          price: '$8.000 – $18.000',
+          title: 'Gorro beanie o calcetines térmicos / con diseño sobrio',
+          description: 'Prácticos para días fríos; mejor en negro, gris carbón, azul acero o verde oscuro.'
+        }
+      ];
+
+      var state = {
+        alias: '',
+        budget: '',
+        note: '',
+        filter: 'all',
+        editingId: null,
+        items: [
+          {
+            id: 'item-1',
+            title: 'Café en grano o molido de especialidad',
+            note: 'Tueste medio o oscuro',
+            fav: true,
+            fromRef: false
+          },
+          {
+            id: 'item-2',
+            title: 'Cuaderno cuadriculado o de puntos tapa dura',
+            note: 'Tamaño A5 o B5',
+            fav: false,
+            fromRef: false
+          }
+        ]
+      };
+
+      var els = {
+        listHeading: document.getElementById('listHeading'),
+        aliasInput: document.getElementById('aliasInput'),
+        budgetInput: document.getElementById('budgetInput'),
+        noteInput: document.getElementById('noteInput'),
+        referenceList: document.getElementById('referenceList'),
+        addForm: document.getElementById('addForm'),
+        newGiftInput: document.getElementById('newGiftInput'),
+        newNoteInput: document.getElementById('newNoteInput'),
+        customList: document.getElementById('customList'),
+        counterLabel: document.getElementById('counterLabel'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
+        clearNonFavBtn: document.getElementById('clearNonFavBtn'),
+        ghToggle: document.getElementById('ghToggle'),
+        ghPanel: document.getElementById('ghPanel'),
+        ghSign: document.getElementById('ghSign'),
+        toastWrap: document.getElementById('toastWrap')
+      };
+
+      function makeId(prefix) {
+        return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showToast(msg) {
+        if (!els.toastWrap) return;
+        var el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        els.toastWrap.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.16s ease';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 170);
+        }, 2100);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(successMsg || 'Copiado'); },
+            function () { fallbackCopy(text, successMsg); }
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Copiado');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+
+          if (typeof parsed.alias === 'string') state.alias = parsed.alias;
+          if (typeof parsed.budget === 'string') state.budget = parsed.budget;
+          if (typeof parsed.note === 'string') state.note = parsed.note;
+          if (parsed.filter === 'all' || parsed.filter === 'fav' || parsed.filter === 'custom') {
+            state.filter = parsed.filter;
+          }
+          if (Array.isArray(parsed.items)) {
+            state.items = parsed.items
+              .filter(function (it) { return it && typeof it.title === 'string' && it.title.trim().length > 0; })
+              .map(function (it) {
+                return {
+                  id: typeof it.id === 'string' && it.id ? it.id : makeId('item'),
+                  title: it.title.trim(),
+                  note: typeof it.note === 'string' ? it.note.trim() : '',
+                  fav: Boolean(it.fav),
+                  fromRef: Boolean(it.fromRef)
+                };
+              });
+          }
+        } catch (err) {
+          // Si localStorage no está disponible o los datos están corruptos, se mantiene el estado inicial
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            alias: state.alias,
+            budget: state.budget,
+            note: state.note,
+            filter: state.filter,
+            items: state.items
+          }));
+        } catch (err) {
+          // Ignorar errores de cuota o modo privado restrictivo
+        }
+      }
+
+      function syncHeader() {
+        var cleanAlias = state.alias.trim();
+        els.listHeading.textContent = cleanAlias
+          ? 'Lista de Regalos — ' + cleanAlias
+          : 'Lista de Regalos';
+      }
+
+      function isRefFav(refTitle) {
+        return state.items.some(function (it) {
+          return it.fav && it.title.toLowerCase() === refTitle.toLowerCase();
+        });
+      }
+
+      function renderReference() {
+        els.referenceList.innerHTML = '';
+
+        REFERENCE_IDEAS.forEach(function (idea, idx) {
+          var favActive = isRefFav(idea.title);
+
+          var card = document.createElement('article');
+          card.className = 'ref-card' + (favActive ? ' is-fav' : '');
+
+          var top = document.createElement('div');
+          top.className = 'ref-top';
+
+          var tags = document.createElement('div');
+          tags.className = 'ref-tags';
+
+          var numSpan = document.createElement('span');
+          numSpan.className = 'mono';
+          numSpan.style.fontSize = '12px';
+          numSpan.style.color = 'var(--text-muted)';
+          numSpan.textContent = '0' + (idx + 1);
+
+          var catSpan = document.createElement('span');
+          catSpan.className = 'tag';
+          catSpan.textContent = idea.category;
+
+          var priceSpan = document.createElement('span');
+          priceSpan.className = 'price-pill';
+          priceSpan.textContent = idea.price;
+
+          tags.appendChild(numSpan);
+          tags.appendChild(catSpan);
+          tags.appendChild(priceSpan);
+          top.appendChild(tags);
+
+          var titleEl = document.createElement('h3');
+          titleEl.className = 'ref-title';
+          titleEl.textContent = idea.title;
+
+          var descEl = document.createElement('p');
+          descEl.className = 'ref-desc';
+          descEl.textContent = idea.description;
+
+          var actions = document.createElement('div');
+          actions.className = 'ref-actions';
+
+          var addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-sm btn-primary';
+          addBtn.textContent = '+ Agregar a mi lista';
+          addBtn.addEventListener('click', function () {
+            state.items.unshift({
+              id: makeId('item'),
+              title: idea.title,
+              note: idea.price + ' · ' + idea.category,
+              fav: false,
+              fromRef: true
+            });
+            saveState();
+            renderCustomList();
+            showToast('Idea agregada a tu lista');
+          });
+
+          var favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'btn btn-sm btn-fav' + (favActive ? ' is-fav' : '');
+          favBtn.textContent = favActive ? '★ Favorita' : '☆ Favorita';
+          favBtn.addEventListener('click', function () {
+            var existing = state.items.find(function (it) {
+              return it.title.toLowerCase() === idea.title.toLowerCase();
+            });
+            if (existing) {
+              existing.fav = !existing.fav;
+            } else {
+              state.items.unshift({
+                id: makeId('item'),
+                title: idea.title,
+                note: idea.price + ' · ' + idea.category,
+                fav: true,
+                fromRef: true
+              });
+            }
+            saveState();
+            renderReference();
+            renderCustomList();
+            showToast('Preferencia actualizada');
+          });
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-sm';
+          copyBtn.textContent = 'Copiar idea';
+          copyBtn.addEventListener('click', function () {
+            var text = idea.title + ' [' + idea.category + ' | ' + idea.price + '] — ' + idea.description;
+            copyToClipboard(text, 'Idea referencial copiada');
+          });
+
+          actions.appendChild(addBtn);
+          actions.appendChild(favBtn);
+          actions.appendChild(copyBtn);
+
+          card.appendChild(top);
+          card.appendChild(titleEl);
+          card.appendChild(descEl);
+          card.appendChild(actions);
+
+          els.referenceList.appendChild(card);
+        });
+      }
+
+      function getFilteredItems() {
+        return state.items.filter(function (it) {
+          if (state.filter === 'fav') return it.fav;
+          if (state.filter === 'custom') return !it.fromRef;
+          return true;
+        });
+      }
+
+      function updateFilterButtons() {
+        var btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-filter') === state.filter;
+          btn.classList.toggle('active', isActive);
+        });
+      }
+
+      function renderCustomList() {
+        updateFilterButtons();
+
+        var total = state.items.length;
+        var favCount = state.items.filter(function (x) { return x.fav; }).length;
+        els.counterLabel.textContent = total + (total === 1 ? ' idea' : ' ideas') + ' · ' + favCount + ' fav';
+
+        var visible = getFilteredItems();
+        els.customList.innerHTML = '';
+
+        if (visible.length === 0) {
+          var empty = document.createElement('li');
+          empty.className = 'empty-state';
+          empty.textContent = state.filter === 'fav'
+            ? 'No tienes ideas marcadas como favoritas todavía.'
+            : state.filter === 'custom'
+              ? 'No tienes ideas propias agregadas manualmente.'
+              : 'Tu lista está vacía. Agrega una idea arriba o usa alguna de las 5 referencias.';
+          els.customList.appendChild(empty);
+          return;
+        }
+
+        visible.forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'gift-item' + (item.fav ? ' is-fav' : '');
+
+          if (state.editingId === item.id) {
+            var editBox = document.createElement('div');
+            editBox.className = 'edit-box';
+
+            var titleEdit = document.createElement('input');
+            titleEdit.type = 'text';
+            titleEdit.maxLength = 120;
+            titleEdit.value = item.title;
+            titleEdit.setAttribute('aria-label', 'Editar nombre del regalo');
+
+            var noteEdit = document.createElement('input');
+            noteEdit.type = 'text';
+            noteEdit.maxLength = 80;
+            noteEdit.value = item.note;
+            noteEdit.placeholder = 'Detalle o rango (opcional)';
+            noteEdit.setAttribute('aria-label', 'Editar detalle del regalo');
+
+            var saveActions = document.createElement('div');
+            saveActions.className = 'gift-actions';
+
+            var saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'btn btn-sm btn-primary';
+            saveBtn.textContent = 'Guardar';
+
+            var cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn btn-sm';
+            cancelBtn.textContent = 'Cancelar';
+
+            function commitEdit() {
+              var nextTitle = titleEdit.value.trim();
+              if (!nextTitle) {
+                showToast('Escribe el nombre del regalo');
+                titleEdit.focus();
+                return;
+              }
+              item.title = nextTitle;
+              item.note = noteEdit.value.trim();
+              state.editingId = null;
+              saveState();
+              renderReference();
+              renderCustomList();
+              showToast('Idea actualizada');
+            }
+
+            saveBtn.addEventListener('click', commitEdit);
+            cancelBtn.addEventListener('click', function () {
+              state.editingId = null;
+              renderCustomList();
+            });
+
+            titleEdit.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                commitEdit();
+              } else if (ev.key === 'Escape') {
+                state.editingId = null;
+                renderCustomList();
+              }
+            });
+
+            noteEdit.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                commitEdit();
+              } else if (ev.key === 'Escape') {
+                state.editingId = null;
+                renderCustomList();
+              }
+            });
+
+            saveActions.appendChild(saveBtn);
+            saveActions.appendChild(cancelBtn);
+
+            editBox.appendChild(titleEdit);
+            editBox.appendChild(noteEdit);
+            editBox.appendChild(saveActions);
+            li.appendChild(editBox);
+            els.customList.appendChild(li);
+            return;
+          }
+
+          var main = document.createElement('div');
+          main.className = 'gift-main';
+
+          var textWrap = document.createElement('div');
+
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'gift-title';
+          titleSpan.textContent = item.title;
+
+          textWrap.appendChild(titleSpan);
+
+          if (item.fav) {
+            var badge = document.createElement('span');
+            badge.className = 'fav-badge';
+            badge.textContent = 'Favorita';
+            textWrap.appendChild(badge);
+          }
+
+          if (item.note) {
+            var noteSpan = document.createElement('span');
+            noteSpan.className = 'gift-note';
+            noteSpan.textContent = item.note;
+            textWrap.appendChild(noteSpan);
+          }
+
+          main.appendChild(textWrap);
+
+          var actions = document.createElement('div');
+          actions.className = 'gift-actions';
+
+          var favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'btn btn-sm btn-fav' + (item.fav ? ' is-fav' : '');
+          favBtn.textContent = item.fav ? '★ Favorita' : '☆ Favorita';
+          favBtn.addEventListener('click', function () {
+            item.fav = !item.fav;
+            saveState();
+            renderReference();
+            renderCustomList();
+          });
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Editar';
+          editBtn.addEventListener('click', function () {
+            state.editingId = item.id;
+            renderCustomList();
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Eliminar';
+          delBtn.addEventListener('click', function () {
+            state.items = state.items.filter(function (x) { return x.id !== item.id; });
+            if (state.editingId === item.id) state.editingId = null;
+            saveState();
+            renderReference();
+            renderCustomList();
+            showToast('Idea eliminada');
+          });
+
+          actions.appendChild(favBtn);
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          li.appendChild(main);
+          li.appendChild(actions);
+          els.customList.appendChild(li);
+        });
+      }
+
+      function buildPlainTextList() {
+        var lines = [];
+        var alias = state.alias.trim();
+        var budget = state.budget.trim();
+        var note = state.note.trim();
+
+        lines.push('LISTA DE AMIGO SECRETO' + (alias ? ' — ' + alias : ''));
+        if (budget) lines.push('Presupuesto de referencia: ' + budget);
+        if (note) lines.push('Nota: ' + note);
+
+        lines.push('');
+        lines.push('MI LISTA:');
+        if (state.items.length === 0) {
+          lines.push('- (Sin elementos agregados)');
+        } else {
+          state.items.forEach(function (it) {
+            var star = it.fav ? '[★ FAV] ' : '[ ] ';
+            var detail = it.note ? ' (' + it.note + ')' : '';
+            lines.push(star + it.title + detail);
+          });
+        }
+
+        lines.push('');
+        lines.push('5 IDEAS REFERENCIALES:');
+        REFERENCE_IDEAS.forEach(function (ref, i) {
+          lines.push((i + 1) + '. ' + ref.title + ' — ' + ref.category + ' (' + ref.price + ')');
+        });
+
+        return lines.join('\n');
+      }
+
+      function bindEvents() {
+        els.aliasInput.value = state.alias;
+        els.budgetInput.value = state.budget;
+        els.noteInput.value = state.note;
+        syncHeader();
+
+        els.aliasInput.addEventListener('input', function () {
+          state.alias = els.aliasInput.value;
+          syncHeader();
+          saveState();
+        });
+
+        els.budgetInput.addEventListener('input', function () {
+          state.budget = els.budgetInput.value;
+          saveState();
+        });
+
+        els.noteInput.addEventListener('input', function () {
+          state.note = els.noteInput.value;
+          saveState();
+        });
+
+        els.addForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var title = els.newGiftInput.value.trim();
+          var note = els.newNoteInput.value.trim();
+
+          if (!title) {
+            showToast('Escribe una idea de regalo');
+            els.newGiftInput.focus();
+            return;
+          }
+
+          state.items.unshift({
+            id: makeId('item'),
+            title: title,
+            note: note,
+            fav: false,
+            fromRef: false
+          });
+
+          saveState();
+          renderCustomList();
+
+          els.newGiftInput.value = '';
+          els.newNoteInput.value = '';
+          els.newGiftInput.focus();
+          showToast('Agregado a tu lista');
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextFilter = btn.getAttribute('data-filter');
+            if (nextFilter === 'all' || nextFilter === 'fav' || nextFilter === 'custom') {
+              state.filter = nextFilter;
+              saveState();
+              renderCustomList();
+            }
+          });
+        });
+
+        els.clearNonFavBtn.addEventListener('click', function () {
+          var before = state.items.length;
+          state.items = state.items.filter(function (it) { return it.fav; });
+          if (state.items.length === before) {
+            showToast('No hay ideas no favoritas para quitar');
+            return;
+          }
+          state.editingId = null;
+          saveState();
+          renderReference();
+          renderCustomList();
+          showToast('Ideas no favoritas eliminadas');
+        });
+
+        els.copyAllBtn.addEventListener('click', function () {
+          copyToClipboard(buildPlainTextList(), 'Lista completa copiada en texto plano');
+        });
+
+        els.ghToggle.addEventListener('click', function () {
+          var expanded = els.ghToggle.getAttribute('aria-expanded') === 'true';
+          var nextState = !expanded;
+          els.ghToggle.setAttribute('aria-expanded', String(nextState));
+          els.ghPanel.hidden = !nextState;
+          els.ghSign.textContent = nextState ? '[-]' : '[+]';
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderReference();
+      renderCustomList();
+    })();
+  </script>
+</body>
+</html>
