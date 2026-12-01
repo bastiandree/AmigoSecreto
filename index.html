@@ -965,9 +965,6 @@
                 <h2 id="previewTitle" class="text-xs sm:text-2xl font-bold text-white leading-snug">
                   Warhammer 40,000: Space Marine 2
                 </h2>
-                <span id="previewFavPill" class="hidden self-start shrink-0 font-mono text-[9px] sm:text-[11px] uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-amber-500/15 text-cyberAmber border border-amber-500/40">
-                  ★ Top Pick
-                </span>
               </div>
 
               <p id="previewDescription" class="text-[11px] sm:text-base text-slate-300 leading-snug sm:leading-relaxed"></p>
@@ -1085,7 +1082,6 @@
       // Estado de la aplicación
       var state = {
         activeIndex: 0,
-        favoriteId: '',
         warhammerPassCount: 0,
         lastLaneIndex: -1
       };
@@ -1113,7 +1109,6 @@
         previewSvgFallback: document.getElementById('previewSvgFallback'),
         previewPrice: document.getElementById('previewPrice'),
         previewTitle: document.getElementById('previewTitle'),
-        previewFavPill: document.getElementById('previewFavPill'),
         previewDescription: document.getElementById('previewDescription'),
         previewSpecs: document.getElementById('previewSpecs'),
         previewLinkBtn: document.getElementById('previewLinkBtn'),
@@ -1232,9 +1227,6 @@
           if (parsed && typeof parsed.activeIndex === 'number' && parsed.activeIndex >= 0 && parsed.activeIndex < GIFTS.length) {
             state.activeIndex = parsed.activeIndex;
           }
-          if (parsed && typeof parsed.favoriteId === 'string') {
-            state.favoriteId = parsed.favoriteId;
-          }
         } catch (err) {
           // Ignora errores de almacenamiento restringido
         }
@@ -1243,8 +1235,7 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            activeIndex: state.activeIndex,
-            favoriteId: state.favoriteId
+            activeIndex: state.activeIndex
           }));
         } catch (err) {
           // Ignora errores de almacenamiento restringido
@@ -1400,7 +1391,6 @@
 
         GIFTS.forEach(function (gift, index) {
           var isActive = index === state.activeIndex;
-          var isFav = gift.id === state.favoriteId;
 
           var card = document.createElement('article');
           card.setAttribute('tabindex', '0');
@@ -1430,27 +1420,7 @@
           leftMeta.appendChild(sep);
           leftMeta.appendChild(storeBadge);
 
-          var favBtn = document.createElement('button');
-          favBtn.type = 'button';
-          favBtn.title = isFav ? 'Favorito principal' : 'Marcar como favorito';
-          favBtn.setAttribute('aria-label', isFav ? 'Quitar favorito' : 'Marcar como favorito');
-          favBtn.className =
-            'shrink-0 inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded font-mono text-[10px] sm:text-[11px] border transition-colors cursor-pointer ' +
-            (isFav
-              ? 'bg-amber-500/15 border-amber-500/50 text-cyberAmber'
-              : 'bg-transparent border-transparent text-slate-500 hover:text-cyberAmber hover:border-amber-500/30');
-          favBtn.textContent = isFav ? '★' : '☆';
-
-          favBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            state.favoriteId = (state.favoriteId === gift.id) ? '' : gift.id;
-            saveState();
-            renderGiftList();
-            renderPreview(false);
-          });
-
           topRow.appendChild(leftMeta);
-          topRow.appendChild(favBtn);
 
           var titleEl = document.createElement('h3');
           titleEl.className = 'text-[11px] sm:text-base font-semibold leading-tight sm:leading-snug ' + (isActive ? 'text-white' : 'text-slate-200');
@@ -1503,7 +1473,6 @@
       // Actualizar panel de previsualización
       function renderPreview(animate) {
         var gift = GIFTS[state.activeIndex] || GIFTS[0];
-        var isFav = gift.id === state.favoriteId;
 
         updateAmbientBackground(state.activeIndex);
 
@@ -1520,12 +1489,6 @@
         els.previewTitle.textContent = gift.title;
         els.previewDescription.textContent = gift.description;
         els.previewLinkBtn.href = gift.link;
-
-        if (isFav) {
-          els.previewFavPill.classList.remove('hidden');
-        } else {
-          els.previewFavPill.classList.add('hidden');
-        }
 
         els.previewSpecs.innerHTML = '';
         gift.specs.forEach(function (spec) {
@@ -1566,8 +1529,7 @@
       function buildSummaryText() {
         var lines = ['Amigo Secreto — Wishlist', ''];
         GIFTS.forEach(function (g) {
-          var favMark = g.id === state.favoriteId ? ' [★ TOP PICK]' : '';
-          lines.push(g.num + '. ' + g.title + ' (' + g.store + ' · ' + g.price + ')' + favMark);
+          lines.push(g.num + '. ' + g.title + ' (' + g.store + ' · ' + g.price + ')');
           lines.push('   Link: ' + g.link);
         });
         return lines.join('\n');
