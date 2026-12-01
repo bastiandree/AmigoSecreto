@@ -434,52 +434,296 @@
     .anim-dino-intruder.is-running {
       animation: dinoIntruderPass 7.5s linear 1 forwards;
     }
+
+    /* Lanzamiento desde abajo en pixel art al pulsar el botón Sorpresa */
+    @keyframes xmasSurpriseLaunch {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--xmas-x, 50vw), 108vh, 0) rotate(var(--xmas-r-start, -10deg)) scale(0.75);
+      }
+      14% {
+        opacity: 1;
+        transform: translate3d(var(--xmas-x, 50vw), 76vh, 0) rotate(var(--xmas-r-mid, 8deg)) scale(1.04);
+      }
+      55% {
+        opacity: 1;
+        transform: translate3d(calc(var(--xmas-x, 50vw) + var(--xmas-drift, 0px)), 24vh, 0) rotate(calc(var(--xmas-r-mid, 8deg) * -0.7)) scale(1);
+      }
+      85% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--xmas-x, 50vw) + var(--xmas-drift, 0px)), -18vh, 0) rotate(var(--xmas-r-end, 14deg)) scale(0.9);
+      }
+    }
+
+    .xmas-surprise-projectile {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+    }
+
+    .xmas-surprise-projectile.is-launched {
+      animation: xmasSurpriseLaunch 1.85s cubic-bezier(0.16, 0.88, 0.32, 1) 1 forwards;
+    }
+
+    /* Explosión en pixel art al alcanzar la altura de detonación */
+    @keyframes xmasFireworkDetonate {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--xmas-x, 50vw), 96vh, 0) scale(0.45) rotate(-8deg);
+      }
+      22% {
+        opacity: 1;
+        transform: translate3d(var(--xmas-x, 50vw), var(--xmas-burst-y, 34vh), 0) scale(0.75) rotate(0deg);
+      }
+      38% {
+        opacity: 1;
+        transform: translate3d(var(--xmas-x, 50vw), var(--xmas-burst-y, 34vh), 0) scale(1.22) rotate(4deg);
+      }
+      76% {
+        opacity: 0.95;
+        transform: translate3d(calc(var(--xmas-x, 50vw) + var(--xmas-drift, 0px)), calc(var(--xmas-burst-y, 34vh) - 18px), 0) scale(1.42) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--xmas-x, 50vw) + var(--xmas-drift, 0px)), calc(var(--xmas-burst-y, 34vh) + 12px), 0) scale(1.58) rotate(12deg);
+      }
+    }
+
+    .xmas-surprise-projectile.is-firework-burst {
+      animation: xmasFireworkDetonate 1.95s cubic-bezier(0.16, 0.88, 0.32, 1) 1 forwards;
+    }
+
+    /* Ráfaga celebratoria tipo Google al explotar el fuego artificial */
+    @keyframes googleBurstSparkFly {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      78% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--spark-dx, 80px), var(--spark-dy, -80px), 0) scale(1.25) rotate(var(--spark-rot, 160deg));
+      }
+    }
+
+    .google-burst-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 41;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      animation: googleBurstSparkFly 1.35s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+
+    /* Animaciones internas en pixel art para los personajes y objetos navideños */
+    @keyframes snowmanCarrotLift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      45%, 65% {
+        transform: translate3d(3px, -5px, 0) rotate(-14deg);
+      }
+    }
+
+    .xmas-carrot-anim {
+      transform-origin: 12px 9px;
+      animation: snowmanCarrotLift 0.9s steps(2, end) infinite;
+    }
+
+    @keyframes rudolphNoseBlink {
+      0%, 42%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50%, 80% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+    }
+
+    .xmas-rudolph-nose {
+      transform-origin: 20px 13px;
+      animation: rudolphNoseBlink 0.75s steps(2, end) infinite;
+    }
+
+    @keyframes santaHatPopOff {
+      0%, 32%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      42%, 78% {
+        opacity: 0.95;
+        transform: translate3d(3px, -7px, 0) rotate(18deg);
+      }
+    }
+
+    @keyframes santaBaldReveal {
+      0%, 34%, 100% {
+        opacity: 0;
+      }
+      42%, 78% {
+        opacity: 1;
+      }
+    }
+
+    .xmas-santa-hat {
+      transform-origin: 12px 6px;
+      animation: santaHatPopOff 1.4s steps(2, end) infinite;
+    }
+
+    .xmas-santa-bald {
+      animation: santaBaldReveal 1.4s steps(2, end) infinite;
+    }
+
+    @keyframes treeLightsToggle {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0.15;
+      }
+    }
+
+    .xmas-tree-lights {
+      animation: treeLightsToggle 0.7s steps(2, end) infinite;
+    }
+
+    @keyframes giftLidOpen {
+      0%, 35%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      48%, 82% {
+        transform: translate3d(2px, -5px, 0) rotate(-16deg);
+      }
+    }
+
+    .xmas-gift-lid {
+      transform-origin: 6px 8px;
+      animation: giftLidOpen 1.2s steps(2, end) infinite;
+    }
+
+    /* Bastón de dulces comiéndose desde arriba hasta cerca de la mitad en etapas */
+    @keyframes candyCaneTopHalfEaten1 {
+      0%, 22% {
+        opacity: 0;
+      }
+      23%, 100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes candyCaneTopHalfEaten2 {
+      0%, 46% {
+        opacity: 0;
+      }
+      47%, 100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes candyCaneTopHalfEaten3 {
+      0%, 72% {
+        opacity: 0;
+      }
+      73%, 95% {
+        opacity: 1;
+      }
+      96%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .xmas-candy-bite-1 {
+      animation: candyCaneTopHalfEaten1 2.2s steps(1, end) infinite;
+    }
+
+    .xmas-candy-bite-2 {
+      animation: candyCaneTopHalfEaten2 2.2s steps(1, end) infinite;
+    }
+
+    .xmas-candy-bite-3 {
+      animation: candyCaneTopHalfEaten3 2.2s steps(1, end) infinite;
+    }
+
+    /* Campana navideña balanceándose de izquierda a derecha como sonando */
+    @keyframes xmasBellRing {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-16deg);
+      }
+      75% {
+        transform: rotate(16deg);
+      }
+    }
+
+    .xmas-bell-ring {
+      transform-origin: 12px 3px;
+      animation: xmasBellRing 0.65s ease-in-out infinite;
+    }
+
+    /* Galleta de jengibre moviendo los brazos saludando */
+    @keyframes gingerbreadWaveArms {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate3d(0, -3px, 0) rotate(-14deg);
+      }
+      50% {
+        transform: translate3d(0, 1px, 0) rotate(6deg);
+      }
+      75% {
+        transform: translate3d(0, -3px, 0) rotate(-12deg);
+      }
+    }
+
+    .xmas-gingerbread-arms {
+      transform-origin: 12px 9px;
+      animation: gingerbreadWaveArms 0.75s steps(2, end) infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased relative">
 
-  <!-- FONDO AMBIENTAL DINÁMICO A PANTALLA COMPLETA (5 ESCENAS TEMÁTICAS) -->
+  <!-- Fondo ambiental dinámico a pantalla completa -->
   <div id="ambientBackdrop" class="ambient-backdrop" aria-hidden="true">
-
-    <!-- Fondo 1: Warhammer 40,000: Space Marine 2 (Arte oficial desde Steam + respaldo sci-fi) -->
-    <div class="ambient-layer is-visible" data-ambient-index="0" style="background: radial-gradient(circle at 75% 30%, rgba(0, 160, 255, 0.22), transparent 55%), #070b12;">
+    <!-- Fondo 1: Warhammer 40,000: Space Marine 2 -->
+    <div class="ambient-layer is-visible" data-ambient-index="0" style="background: radial-gradient(circle at 72% 35%, rgba(0, 240, 255, 0.16), transparent 55%), radial-gradient(circle at 25% 75%, rgba(16, 185, 129, 0.12), transparent 55%), #070b11;">
       <img
         id="bgSpaceMarineImg"
-        src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/library_hero.jpg"
+        src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg"
         alt=""
-        class="w-full h-full object-cover object-center opacity-55"
+        class="w-full h-full object-cover object-center opacity-45 mix-blend-luminosity"
       />
-      <div id="bgSpaceMarineFallback" class="hidden w-full h-full">
-        <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
-          <circle cx="1040" cy="380" r="320" stroke="#00f0ff" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="14 10"/>
-          <polygon points="1040,190 1150,350 1110,520 970,520 930,350" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" fill="rgba(0,240,255,0.05)"/>
-        </svg>
-      </div>
+      <div id="bgSpaceMarineFallback" class="hidden w-full h-full"></div>
     </div>
 
-    <!-- Fondo 2: Secador de Zapatos Eléctrico -> Escena enfocada en zapatillas urbanas/deportivas -->
-    <div class="ambient-layer" data-ambient-index="1" style="background: radial-gradient(circle at 72% 40%, rgba(0, 240, 255, 0.16), transparent 55%), radial-gradient(circle at 25% 75%, rgba(16, 185, 129, 0.16), transparent 55%), #080c12;">
+    <!-- Fondo 2: Secador de Zapatos Eléctrico Portátil -->
+    <div class="ambient-layer" data-ambient-index="1" style="background: radial-gradient(circle at 72% 38%, rgba(245, 158, 11, 0.15), transparent 55%), radial-gradient(circle at 30% 70%, rgba(0, 240, 255, 0.12), transparent 55%), #090c12;">
       <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
-        <defs>
-          <pattern id="sneakerGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path d="M 48 0 L 0 0 0 48" stroke="#00f0ff" stroke-opacity="0.07" stroke-width="1"/>
-          </pattern>
-        </defs>
-        <rect width="1440" height="900" fill="url(#sneakerGrid)"/>
-
-        <!-- Zapatilla 1 estilizada -->
-        <g transform="translate(760, 240) rotate(-10)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 190 L330 190 C355 190 370 175 365 155 L340 125 L235 110 L175 45 L130 58 L115 105 L35 135 C15 145 10 170 20 190 Z" fill="rgba(0, 240, 255, 0.08)" stroke="#00f0ff" stroke-width="2.5"/>
-          <path d="M18 174 L358 174" stroke="#10b981" stroke-width="4"/>
-          <path d="M150 74 L175 84M140 92 L168 103M128 110 L158 122" stroke="#e6edf5" stroke-opacity="0.7" stroke-width="2.5"/>
-          <path d="M195 125 L235 162 M220 122 L262 162 M245 120 L288 162" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="2"/>
-        </g>
-
-        <!-- Zapatilla 2 estilizada -->
-        <g transform="translate(920, 430) rotate(8)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 190 L330 190 C355 190 370 175 365 155 L340 125 L235 110 L175 45 L130 58 L115 105 L35 135 C15 145 10 170 20 190 Z" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="2.5"/>
-          <path d="M18 174 L358 174" stroke="#00f0ff" stroke-width="4"/>
-          <path d="M150 74 L175 84M140 92 L168 103M128 110 L158 122" stroke="#e6edf5" stroke-opacity="0.7" stroke-width="2.5"/>
+        <path d="M840 520 Q 1020 340 1220 260" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.45"/>
+        <path d="M890 580 Q 1080 410 1290 340" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="8 12" stroke-opacity="0.35"/>
+        <g transform="translate(920, 420)" stroke="#00f0ff" stroke-opacity="0.4" stroke-width="2.5">
+          <rect x="0" y="90" width="220" height="36" rx="14" fill="rgba(0, 240, 255, 0.08)"/>
+          <path d="M36 90V30c0-18 14-30 32-30h16v90M184 90V30c0-18-14-30-32-30h-16v90" stroke="#10b981"/>
         </g>
       </svg>
     </div>
@@ -869,10 +1113,19 @@
 
   </div>
 
-  <!-- CONTENEDOR PRINCIPAL -->
-  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-12">
+  <!-- Proyectil navideño en pixel art lanzado desde abajo al pulsar Sorpresa -->
+  <div id="xmasSurpriseProjectile" class="xmas-surprise-projectile" aria-hidden="true"></div>
 
-    <!-- ENCABEZADO LIMPIO: 'Wishlist' arriba, 'Amigo Secreto' y botón 'Copiar lista' -->
+  <!-- Capa acumulativa para proyectiles navideños lanzados al pulsar Sorpresa -->
+  <div id="xmasSurpriseStackLayer" class="fixed inset-0 z-40 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Contenedor para chispas tipo celebración de Google al explotar un fuego artificial -->
+  <div id="googleFireworkBurstLayer" class="fixed inset-0 z-40 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10">
+
+    <!-- ENCABEZADO LIMPIO: 'Wishlist' arriba, 'Amigo Secreto' y botón 'Sorpresa' -->
     <header class="border-b border-[#1d2838] pb-4 sm:pb-6 mb-5 sm:mb-8">
       <div class="flex flex-row items-end justify-between gap-2 sm:gap-4">
         <div class="min-w-0">
@@ -885,15 +1138,12 @@
         </div>
 
         <button
-          id="copySummaryBtn"
+          id="surpriseBtn"
           type="button"
-          class="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#141c27]/95 hover:bg-[#1b2636] border border-[#2a394e] hover:border-cyberCyan text-[11px] sm:text-sm font-mono text-slate-100 transition-all cursor-pointer active:scale-[0.98]"
+          class="shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg font-mono text-[11px] sm:text-sm font-semibold bg-[#141c27]/95 hover:bg-[#1b2636] text-cyberAmber border border-cyberAmber/50 hover:border-cyberAmber transition-all cursor-pointer active:scale-[0.97] shadow-lg"
         >
-          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Copiar lista</span>
+          <span aria-hidden="true">✦</span>
+          <span>Sorpresa</span>
         </button>
       </div>
     </header>
@@ -1139,7 +1389,6 @@
 
       // Referencias del DOM
       var els = {
-        copySummaryBtn: document.getElementById('copySummaryBtn'),
         giftListContainer: document.getElementById('giftListContainer'),
         ambientLayers: document.querySelectorAll('.ambient-layer'),
         fgScenes: document.querySelectorAll('.fg-scene'),
@@ -1163,81 +1412,234 @@
         steamUserHint: document.getElementById('steamUserHint'),
         copySteamCodeBtn: document.getElementById('copySteamCodeBtn'),
         previewLinkBtn: document.getElementById('previewLinkBtn'),
+        surpriseBtn: document.getElementById('surpriseBtn'),
+        xmasSurpriseProjectile: document.getElementById('xmasSurpriseProjectile'),
+        xmasSurpriseStackLayer: document.getElementById('xmasSurpriseStackLayer'),
+        googleFireworkBurstLayer: document.getElementById('googleFireworkBurstLayer'),
         toastContainer: document.getElementById('toastContainer')
       };
 
-      // Configura respaldo automático para la imagen de fondo de Space Marine 2
-      if (els.bgSpaceMarineImg) {
-        els.bgSpaceMarineImg.onerror = function () {
-          if (els.bgSpaceMarineImg.src.indexOf('header.jpg') === -1) {
-            els.bgSpaceMarineImg.src = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg';
-          } else {
-            els.bgSpaceMarineImg.classList.add('hidden');
-            if (els.bgSpaceMarineFallback) {
-              els.bgSpaceMarineFallback.classList.remove('hidden');
-            }
-          }
-        };
-      }
-
-      // Respaldo SVG técnico si una imagen local aún no ha sido subida
-      function getCyberSvgMarkup(type) {
-        switch (type) {
-          case 'game':
-            return (
-              '<svg class="w-24 h-24 text-cyberCyan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">' +
-                '<rect x="18" y="36" width="84" height="48" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
-                '<path d="M38 52v16M30 60h16" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>' +
-                '<circle cx="80" cy="54" r="3.5" fill="#00f0ff"/>' +
-                '<circle cx="89" cy="62" r="3.5" fill="#10b981"/>' +
-              '</svg>'
-            );
-          case 'dryer':
-            return (
-              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
-                '<rect x="28" y="76" width="64" height="22" rx="6" stroke="#00f0ff" fill="rgba(0,240,255,0.06)"/>' +
-                '<path d="M42 76V36c0-5 4-9 9-9h2v49M78 76V36c0-5-4-9-9-9h-2v49" stroke="#10b981"/>' +
-              '</svg>'
-            );
-          case 'boardgame':
-            return (
-              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
-                '<rect x="26" y="20" width="68" height="80" rx="8" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
-                '<path d="M42 54c12-12 28-12 40 0-12 12-28 12-40 0z" stroke="#10b981" fill="rgba(16,185,129,0.1)"/>' +
-              '</svg>'
-            );
-          case 'fitness':
-            return (
-              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.8">' +
-                '<ellipse cx="42" cy="56" rx="14" ry="28" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
-                '<ellipse cx="78" cy="56" rx="14" ry="28" stroke="#10b981" fill="rgba(16,185,129,0.05)"/>' +
-              '</svg>'
-            );
-          default:
-            return (
-              '<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" stroke-width="1.7">' +
-                '<rect x="30" y="64" width="60" height="34" rx="14" stroke="#00f0ff" fill="rgba(0,240,255,0.05)"/>' +
-                '<circle cx="46" cy="38" r="10" stroke="#10b981"/>' +
-                '<circle cx="74" cy="38" r="10" stroke="#10b981"/>' +
-              '</svg>'
-            );
+      // Sprites pixel art navideños lanzados de uno en uno desde abajo
+      var XMAS_PIXEL_SPRITES = [
+        {
+          name: 'Fuegos artificiales navideños',
+          isFireworkBurst: true,
+          svg: '<svg class="w-28 h-28 sm:w-32 sm:h-32" viewBox="0 0 28 28" shape-rendering="crispEdges">' +
+            '<path fill="#facc15" d="M13 2h2v3h-2V2zm0 21h2v3h-2v-3zM2 13h3v2H2v-2zm21 0h3v2h-3v-2z"/>' +
+            '<path fill="#f43f5e" d="M5 5h2v2H5V5zm16 0h2v2h-2V5zM5 21h2v2H5v-2zm16 0h2v2h-2v-2z"/>' +
+            '<path fill="#38bdf8" d="M9 4h2v2H9V4zm8 0h2v2h-2V4zM9 22h2v2H9v-2zm8 0h2v2h-2v-2z"/>' +
+            '<path fill="#10b981" d="M4 9h2v2H4V9zm18 0h2v2h-2V9zM4 17h2v2H4v-2zm18 0h2v2h-2v-2z"/>' +
+            '<path fill="#ffffff" d="M12 12h4v4h-4v-4z"/><path fill="#f59e0b" d="M13 13h2v2h-2v-2z"/>' +
+          '</svg>'
+        },
+        {
+          name: 'Regalo navideño',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#991b1b" d="M4 10h16v11H4V10z"/>' +
+            '<path fill="#facc15" d="M11 10h2v11h-2V10zm-7 2h16v2H4v-2z"/>' +
+            '<g class="xmas-gift-lid">' +
+              '<path fill="#dc2626" d="M3 7h18v3H3V7z"/>' +
+              '<path fill="#facc15" d="M11 7h2v3h-2V7z"/>' +
+              '<path fill="#fef08a" d="M8 4h3v3H8V4zm5 0h3v3h-3V4zm-2 1h2v2h-2V5z"/>' +
+            '</g>' +
+          '</svg>'
+        },
+        {
+          name: 'Bastón de caramelo',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#f8fafc" d="M13 6h2v15h-2V6zm0-3h7v3h-7V3zm5 3h2v4h-2V6z"/>' +
+            '<path fill="#ef4444" d="M15 3h3v3h-3V3zm3 4h2v2h-2V7zm-5 2h2v2h-2V9zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2z"/>' +
+            '<path class="xmas-candy-bite-1" fill="#080b10" d="M12 2h9v6h-2V6h-6v3h-1V2z"/>' +
+            '<path class="xmas-candy-bite-2" fill="#080b10" d="M12 7h9v4h-8v2h-1V7z"/>' +
+            '<path class="xmas-candy-bite-3" fill="#080b10" d="M12 10h4v3h-4v-3zm1 2h3v1h-3v-1z"/>' +
+          '</svg>'
+        },
+        {
+          name: 'Reno navideño',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#a16207" d="M13 2h2v3h2V2h2v5h-2v2h4v2h2v4h-2v6h-2v-4h-4v4h-2v-4h-2V9h2V7h1V2z"/>' +
+            '<path fill="#78350f" d="M10 10h7v4h-7v-4zm1 5h5v2h-5v-2z"/>' +
+            '<path fill="#ffffff" d="M17 10h1v1h-1v-1z"/>' +
+            '<path class="xmas-rudolph-nose" fill="#ff2a3c" d="M21 12h2v2h-2v-2z"/>' +
+          '</svg>'
+        },
+        {
+          name: 'Santa Claus',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#dc2626" d="M6 12h12v9H6v-9z"/>' +
+            '<path fill="#ffffff" d="M6 18h12v3H6v-3zm1 2h10v2H7v-2z"/>' +
+            '<path fill="#fed7aa" d="M8 8h8v5H8V8z"/>' +
+            '<path class="xmas-santa-bald" fill="#f5cfa6" d="M9 6h6v2H9V6z"/>' +
+            '<path fill="#0f172a" d="M10 10h1v1h-1v-1zm3 0h1v1h-1v-1zm-7 5h12v2H6v-2z"/><path fill="#facc15" d="M11 15h2v2h-2v-2z"/>' +
+            '<g class="xmas-santa-hat">' +
+              '<path fill="#dc2626" d="M7 3h10v2h1v3H6V5h1V3z"/>' +
+              '<path fill="#ffffff" d="M6 8h12v2H6V8zm2 2h8v1H8v-1z"/>' +
+            '</g>' +
+          '</svg>'
+        },
+        {
+          name: 'Árbol de Navidad',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#facc15" d="M11 1h2v2h-2V1zm-1 2h4v1h-4V3z"/>' +
+            '<path fill="#15803d" d="M10 4h4v3h-4V4zM8 7h8v4H8V7zM6 11h12v4H6v-4zM4 15h16v4H4v-4z"/>' +
+            '<path fill="#78350f" d="M10 19h4v3h-4v-3z"/>' +
+            '<g class="xmas-tree-lights">' +
+              '<path fill="#ef4444" d="M9 8h2v2H9V8zm4 4h2v2h-2v-2z"/><path fill="#38bdf8" d="M12 10h2v2h-2v-2zM8 16h2v2H8v-2z"/>' +
+              '<path fill="#facc15" d="M15 16h2v2h-2v-2zM11 6h2v1h-2V6z"/>' +
+            '</g>' +
+          '</svg>'
+        },
+        {
+          name: 'Muñeco de nieve',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#f8fafc" d="M8 4h8v7H8V4zM6 11h12v10H6V11z"/>' +
+            '<path fill="#cbd5e1" d="M15 4h1v7h-1V4zm2 7h1v10h-1V11z"/>' +
+            '<path fill="#dc2626" d="M7 10h10v2H7v-2zm8 2h2v4h-2v-4z"/>' +
+            '<path fill="#0f172a" d="M10 6h1v1h-1V6zm3 0h1v1h-1V6zm1 8h1v1h-1v-1zm0 3h1v1h-1v-1z"/>' +
+            '<path class="xmas-carrot-anim" fill="#f97316" d="M11 8h4v1h-4V8z"/>' +
+          '</svg>'
+        },
+        {
+          name: 'Galleta de jengibre',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<path fill="#b45309" d="M9 3h6v5h5v2h-4v4l3 5v2h-3l-2-3h-4l-2 3H5v-2l3-5v-4H4V8h5V3z"/>' +
+            '<g class="xmas-gingerbread-arms">' +
+              '<path fill="#b45309" d="M4 8h5v2H4V8zm11 0h5v2h-5V8z"/>' +
+              '<path fill="#d97706" d="M5 8h3v1H5V8zm11 0h3v1h-3V8z"/>' +
+            '</g>' +
+            '<path fill="#d97706" d="M10 4h4v4h-4V4zm-1 6h6v5H9v-5z"/>' +
+            '<path fill="#ffffff" d="M10 6h1v1h-1V6zm3 0h1v1h-1V6zm1 2h2v1h-2V8zm-4 3h2v1h-2v-1zm0 2h2v1h-2v-1z"/><path fill="#ef4444" d="M11 8h2v1h-2V8z"/>' +
+          '</svg>'
+        },
+        {
+          name: 'Campana navideña',
+          svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+            '<g class="xmas-bell-ring">' +
+              '<path fill="#facc15" d="M10 3h4v2h-4V3zM8 5h8v4h2v5h2v2H4v-2h2V9h2V5z"/>' +
+              '<path fill="#fef08a" d="M9 6h2v7H9V6z"/><path fill="#ca8a04" d="M11 17h2v3h-2v-3z"/>' +
+              '<path fill="#ef4444" d="M9 15h6v2H9v-2z"/>' +
+            '</g>' +
+          '</svg>'
         }
+      ];
+
+      // Variante rara: Santa Claus con lentes
+      var RARE_COOL_SANTA_SPRITE = {
+        name: 'Santa Claus con lentes',
+        svg: '<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+          '<path fill="#dc2626" d="M7 3h10v2h1v3H6V5h1V3zm-1 9h12v9H6v-9z"/>' +
+          '<path fill="#ffffff" d="M6 8h12v2H6V8zm2 2h8v2H8v-2zm-2 8h12v3H6v-3zm1 2h10v2H7v-2z"/>' +
+          '<path fill="#fed7aa" d="M8 10h8v3H8v-3z"/>' +
+          '<path fill="#090d16" d="M7 10h4v3H7v-3zm6 0h4v3h-4v-3zm4 0h2v1h-2v-1zm-10 5h12v2H6v-2z"/>' +
+          '<path fill="#00f0ff" d="M8 11h2v1H8v-1zm6 0h2v1h-2v-1z"/><path fill="#facc15" d="M11 15h2v2h-2v-2z"/>' +
+        '</svg>'
+      };
+
+      var lastSurpriseIndex = -1;
+      var surpriseTimers = [];
+      var fireworkCleanupTimer = null;
+
+      // Colores vivos estilo celebración de Google + acentos navideños en pixel art
+      var GOOGLE_CELEBRATION_COLORS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#00f0ff', '#f43f5e', '#facc15'];
+
+      // Dispara una ráfaga de chispas/estelas tipo celebración de Google desde el punto de detonación
+      function triggerGoogleStyleFireworkBurst(originXpx, originYpx) {
+        if (!els.googleFireworkBurstLayer) return;
+
+        var burstGroup = document.createElement('div');
+        burstGroup.className = 'fixed inset-0 pointer-events-none overflow-hidden';
+
+        var totalSparks = 28;
+        for (var i = 0; i < totalSparks; i++) {
+          var angle = (Math.PI * 2 * i) / totalSparks + ((Math.random() * 0.24) - 0.12);
+          var distance = 95 + Math.random() * 145;
+          var dx = (Math.cos(angle) * distance).toFixed(1) + 'px';
+          var dy = (Math.sin(angle) * distance - 16).toFixed(1) + 'px';
+          var rot = ((Math.random() * 340) - 170).toFixed(0) + 'deg';
+          var color = GOOGLE_CELEBRATION_COLORS[i % GOOGLE_CELEBRATION_COLORS.length];
+
+          var spark = document.createElement('div');
+          spark.className = 'google-burst-spark';
+          spark.style.left = originXpx.toFixed(1) + 'px';
+          spark.style.top = originYpx.toFixed(1) + 'px';
+          spark.style.setProperty('--spark-dx', dx);
+          spark.style.setProperty('--spark-dy', dy);
+          spark.style.setProperty('--spark-rot', rot);
+
+          // Pequeño destello/estela en pixel art
+          spark.innerHTML =
+            '<svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 12 12" shape-rendering="crispEdges">' +
+              '<rect x="5" y="1" width="2" height="10" fill="' + color + '"/>' +
+              '<rect x="1" y="5" width="10" height="2" fill="' + color + '"/>' +
+              '<rect x="3" y="3" width="2" height="2" fill="#ffffff"/>' +
+            '</svg>';
+
+          burstGroup.appendChild(spark);
+        }
+
+        els.googleFireworkBurstLayer.appendChild(burstGroup);
+
+        fireworkCleanupTimer = setTimeout(function () {
+          if (burstGroup.parentNode) {
+            burstGroup.parentNode.removeChild(burstGroup);
+          }
+        }, 1450);
       }
 
-      // Mostrar notificación temporal
-      function showToast(message) {
-        if (!els.toastContainer) return;
-        var toast = document.createElement('div');
-        toast.className = 'px-4 py-2.5 rounded-lg bg-[#141c27] border border-cyberCyan/70 text-xs font-mono text-white shadow-xl transition-opacity duration-200';
-        toast.textContent = message;
-        els.toastContainer.appendChild(toast);
+      // Elige 1 sprite navideño al azar, con probabilidad rara de Santa Claus con lentes (~8%)
+      function pickRandomXmasSprite() {
+        if (Math.random() < 0.08) {
+          return RARE_COOL_SANTA_SPRITE;
+        }
+        var idx = Math.floor(Math.random() * XMAS_PIXEL_SPRITES.length);
+        if (idx === lastSurpriseIndex) {
+          idx = (idx + 1) % XMAS_PIXEL_SPRITES.length;
+        }
+        lastSurpriseIndex = idx;
+        return XMAS_PIXEL_SPRITES[idx];
+      }
 
-        setTimeout(function () {
-          toast.style.opacity = '0';
-          setTimeout(function () {
-            if (toast.parentNode) toast.parentNode.removeChild(toast);
-          }, 220);
-        }, 2000);
+      // Lanza un único elemento pixel art desde abajo sin borrar los anteriores en curso
+      function launchXmasSurprise() {
+        if (!els.xmasSurpriseStackLayer) return;
+        var chosen = pickRandomXmasSprite();
+
+        var xPercent = 18 + Math.random() * 58;
+        var burstYPercent = 24 + Math.random() * 20;
+        var xVw = xPercent.toFixed(1) + 'vw';
+        var driftPx = ((Math.random() * 90) - 45).toFixed(0) + 'px';
+        var burstYVh = burstYPercent.toFixed(1) + 'vh';
+        var rStart = ((Math.random() * 24) - 12).toFixed(0) + 'deg';
+        var rMid = ((Math.random() * 20) - 10).toFixed(0) + 'deg';
+        var rEnd = ((Math.random() * 32) - 16).toFixed(0) + 'deg';
+
+        var projectileEl = document.createElement('div');
+        projectileEl.className = 'xmas-surprise-projectile ' + (chosen.isFireworkBurst ? 'is-firework-burst' : 'is-launched');
+        projectileEl.innerHTML = chosen.svg;
+        projectileEl.style.setProperty('--xmas-x', xVw);
+        projectileEl.style.setProperty('--xmas-drift', driftPx);
+        projectileEl.style.setProperty('--xmas-burst-y', burstYVh);
+        projectileEl.style.setProperty('--xmas-r-start', rStart);
+        projectileEl.style.setProperty('--xmas-r-mid', rMid);
+        projectileEl.style.setProperty('--xmas-r-end', rEnd);
+
+        els.xmasSurpriseStackLayer.appendChild(projectileEl);
+
+        if (chosen.isFireworkBurst) {
+          var burstOriginX = (window.innerWidth * (xPercent / 100)) + 48;
+          var burstOriginY = (window.innerHeight * (burstYPercent / 100)) + 48;
+          var burstTimer = setTimeout(function () {
+            triggerGoogleStyleFireworkBurst(burstOriginX, burstOriginY);
+          }, 420);
+          surpriseTimers.push(burstTimer);
+        }
+
+        var removeTimer = setTimeout(function () {
+          if (projectileEl.parentNode) {
+            projectileEl.parentNode.removeChild(projectileEl);
+          }
+        }, 2050);
+        surpriseTimers.push(removeTimer);
       }
 
       // Copiar texto al portapapeles con respaldo
@@ -1250,6 +1652,59 @@
         } else {
           fallbackCopy(text, okMsg);
         }
+      }
+
+      // Muestra una notificación sutil en pantalla sin usar alert()
+      function showToast(message) {
+        if (!els.toastContainer || !message) return;
+        var toast = document.createElement('div');
+        toast.className = 'px-3.5 py-2.5 rounded-lg bg-[#0e141c]/95 border border-cyberCyan/60 text-white font-mono text-xs shadow-xl transition-opacity duration-300';
+        toast.textContent = message;
+        els.toastContainer.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 300);
+        }, 2200);
+      }
+
+      // Genera ilustraciones SVG de respaldo según el tipo de regalo
+      function getCyberSvgMarkup(svgType) {
+        if (svgType === 'game') {
+          return '<svg class="w-16 h-16 sm:w-20 sm:h-20 text-cyberCyan" viewBox="0 0 80 80" fill="none">' +
+            '<rect x="12" y="22" width="56" height="36" rx="10" stroke="currentColor" stroke-width="3"/>' +
+            '<path d="M24 40h12M30 34v12" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>' +
+            '<circle cx="48" cy="36" r="3" fill="#00f0ff"/><circle cx="56" cy="44" r="3" fill="#10b981"/>' +
+          '</svg>';
+        }
+        if (svgType === 'dryer') {
+          return '<svg class="w-16 h-16 sm:w-20 sm:h-20 text-amber-400" viewBox="0 0 80 80" fill="none">' +
+            '<rect x="14" y="48" width="52" height="12" rx="5" stroke="currentColor" stroke-width="3"/>' +
+            '<path d="M24 48V28c0-6 5-10 10-10h4v30M56 48V28c0-6-5-10-10-10h-4v30" stroke="#00f0ff" stroke-width="3"/>' +
+          '</svg>';
+        }
+        if (svgType === 'boardgame') {
+          return '<svg class="w-16 h-16 sm:w-20 sm:h-20 text-rose-400" viewBox="0 0 80 80" fill="none">' +
+            '<rect x="16" y="16" width="48" height="48" rx="8" stroke="currentColor" stroke-width="3"/>' +
+            '<circle cx="30" cy="30" r="3.5" fill="currentColor"/><circle cx="50" cy="30" r="3.5" fill="#00f0ff"/>' +
+            '<circle cx="30" cy="50" r="3.5" fill="#10b981"/><circle cx="50" cy="50" r="3.5" fill="currentColor"/><circle cx="40" cy="40" r="3.5" fill="#facc15"/>' +
+          '</svg>';
+        }
+        if (svgType === 'fitness') {
+          return '<svg class="w-16 h-16 sm:w-20 sm:h-20 text-cyberGreen" viewBox="0 0 80 80" fill="none">' +
+            '<circle cx="40" cy="40" r="22" stroke="currentColor" stroke-width="5"/>' +
+            '<circle cx="40" cy="40" r="8" stroke="#00f0ff" stroke-width="3"/>' +
+          '</svg>';
+        }
+        return '<svg class="w-16 h-16 sm:w-20 sm:h-20 text-cyberCyan" viewBox="0 0 80 80" fill="none">' +
+          '<path d="M20 46V36a20 20 0 0 1 40 0v10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<rect x="14" y="42" width="12" height="18" rx="5" fill="rgba(0,240,255,0.2)" stroke="currentColor" stroke-width="3"/>' +
+          '<rect x="54" y="42" width="12" height="18" rx="5" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="3"/>' +
+        '</svg>';
       }
 
       function fallbackCopy(text, okMsg) {
@@ -1589,16 +2044,6 @@
         }
       }
 
-      // Construir lista en texto plano para copiar
-      function buildSummaryText() {
-        var lines = ['Amigo Secreto — Wishlist', ''];
-        GIFTS.forEach(function (g) {
-          lines.push(g.num + '. ' + g.title + ' (' + g.store + ' · ' + g.price + ')');
-          lines.push('   Link: ' + g.link);
-        });
-        return lines.join('\n');
-      }
-
       // Inicialización
       loadState();
 
@@ -1621,9 +2066,9 @@
         });
       }
 
-      if (els.copySummaryBtn) {
-        els.copySummaryBtn.addEventListener('click', function () {
-          copyText(buildSummaryText(), 'Lista de 5 regalos copiada');
+      if (els.surpriseBtn) {
+        els.surpriseBtn.addEventListener('click', function () {
+          launchXmasSurprise();
         });
       }
 
