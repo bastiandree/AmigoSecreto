@@ -699,6 +699,67 @@
       transform-origin: 12px 9px;
       animation: gingerbreadWaveArms 0.75s steps(2, end) infinite;
     }
+
+    /* Boca de cañón en pixel art en la parte inferior */
+    .xmas-cannon-muzzle {
+      position: fixed;
+      bottom: -4px;
+      left: var(--cannon-x, 50vw);
+      z-index: 39;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, 18px, 0) rotate(var(--cannon-tilt, 0deg)) scale(0.92);
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.82));
+    }
+
+    .xmas-cannon-muzzle.is-visible {
+      opacity: 0.98;
+      transform: translate3d(-50%, 0, 0) rotate(var(--cannon-tilt, 0deg)) scale(1);
+    }
+
+    @keyframes cannonMuzzleRecoil {
+      0% {
+        transform: translate3d(-50%, 0, 0) rotate(var(--cannon-tilt, 0deg)) scale(1);
+      }
+      25% {
+        transform: translate3d(-50%, 10px, 0) rotate(var(--cannon-tilt, 0deg)) scale(0.93, 1.06);
+      }
+      65% {
+        transform: translate3d(-50%, -3px, 0) rotate(var(--cannon-tilt, 0deg)) scale(1.03, 0.97);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0) rotate(var(--cannon-tilt, 0deg)) scale(1);
+      }
+    }
+
+    .xmas-cannon-muzzle.is-firing {
+      animation: cannonMuzzleRecoil 0.42s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+    }
+
+    @keyframes cannonBlastFlash {
+      0% {
+        opacity: 0.95;
+        transform: translateY(4px) scale(0.5);
+      }
+      45% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(1.3);
+      }
+    }
+
+    .xmas-cannon-flash {
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+
+    .xmas-cannon-muzzle.is-firing .xmas-cannon-flash {
+      animation: cannonBlastFlash 0.38s steps(3, end) forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased relative">
@@ -1116,6 +1177,27 @@
   <!-- Proyectil navideño en pixel art lanzado desde abajo al pulsar Sorpresa -->
   <div id="xmasSurpriseProjectile" class="xmas-surprise-projectile" aria-hidden="true"></div>
 
+  <!-- Boca de cañón en pixel art en la parte inferior -->
+  <div id="xmasCannonMuzzle" class="xmas-cannon-muzzle" aria-hidden="true">
+    <svg class="w-24 h-24 sm:w-28 sm:h-28 overflow-visible" viewBox="0 0 28 28" shape-rendering="crispEdges">
+      <!-- Destello breve de disparo en la boca del cañón -->
+      <g class="xmas-cannon-flash">
+        <path fill="#facc15" d="M12 0h4v3h-4V0zm-4 1h2v2H8V1zm10 0h2v2h-2V1z"/>
+        <path fill="#f97316" d="M10 2h8v2h-8V2zm2-1h4v2h-4V1z"/>
+      </g>
+      <!-- Boca y tubo del cañón asomándose desde el borde inferior -->
+      <path fill="#090d16" d="M6 5h16v3h-1v10h2v10H5V18h2V8H6V5z"/>
+      <path fill="#475569" d="M7 6h14v2H7V6zm1 12h12v10H8V18z"/>
+      <path fill="#94a3b8" d="M8 6h12v1H8V6zm2 13h8v9h-8v-9z"/>
+      <!-- Borde grueso de la boca del cañón y remaches -->
+      <path fill="#64748b" d="M8 8h12v10H8V8zm1 1h10v8H9V9z"/>
+      <path fill="#f59e0b" d="M9 19h2v2H9v-2zm8 0h2v2h-2v-2z"/>
+      <!-- Interior oscuro de la boca -->
+      <path fill="#05070b" d="M10 9h8v8h-8V9z"/>
+      <path fill="#1e293b" d="M11 10h6v1h-6v-1z"/>
+    </svg>
+  </div>
+
   <!-- Capa acumulativa para proyectiles navideños lanzados al pulsar Sorpresa -->
   <div id="xmasSurpriseStackLayer" class="fixed inset-0 z-40 pointer-events-none overflow-hidden" aria-hidden="true"></div>
 
@@ -1414,6 +1496,7 @@
         previewLinkBtn: document.getElementById('previewLinkBtn'),
         surpriseBtn: document.getElementById('surpriseBtn'),
         xmasSurpriseProjectile: document.getElementById('xmasSurpriseProjectile'),
+        xmasCannonMuzzle: document.getElementById('xmasCannonMuzzle'),
         xmasSurpriseStackLayer: document.getElementById('xmasSurpriseStackLayer'),
         googleFireworkBurstLayer: document.getElementById('googleFireworkBurstLayer'),
         toastContainer: document.getElementById('toastContainer')
@@ -1538,6 +1621,8 @@
       var lastSurpriseIndex = -1;
       var surpriseTimers = [];
       var fireworkCleanupTimer = null;
+      var cannonHideTimer = null;
+      var cannonFireTimer = null;
 
       // Colores vivos estilo celebración de Google + acentos navideños en pixel art
       var GOOGLE_CELEBRATION_COLORS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#00f0ff', '#f43f5e', '#facc15'];
@@ -1579,6 +1664,9 @@
 
         els.googleFireworkBurstLayer.appendChild(burstGroup);
 
+        if (fireworkCleanupTimer) {
+          clearTimeout(fireworkCleanupTimer);
+        }
         fireworkCleanupTimer = setTimeout(function () {
           if (burstGroup.parentNode) {
             burstGroup.parentNode.removeChild(burstGroup);
@@ -1586,20 +1674,20 @@
         }, 1450);
       }
 
-      // Elige 1 sprite navideño al azar, con probabilidad rara de Santa Claus con lentes (~8%)
+      // Selecciona aleatoriamente un sprite navideño, incluyendo una probabilidad rara de Santa con lentes
       function pickRandomXmasSprite() {
         if (Math.random() < 0.08) {
           return RARE_COOL_SANTA_SPRITE;
         }
         var idx = Math.floor(Math.random() * XMAS_PIXEL_SPRITES.length);
-        if (idx === lastSurpriseIndex) {
+        if (idx === lastSurpriseIndex && XMAS_PIXEL_SPRITES.length > 1) {
           idx = (idx + 1) % XMAS_PIXEL_SPRITES.length;
         }
         lastSurpriseIndex = idx;
         return XMAS_PIXEL_SPRITES[idx];
       }
 
-      // Lanza un único elemento pixel art desde abajo sin borrar los anteriores en curso
+      // Lanza un único elemento pixel art desde la boca del cañón sin borrar los anteriores en curso
       function launchXmasSurprise() {
         if (!els.xmasSurpriseStackLayer) return;
         var chosen = pickRandomXmasSprite();
@@ -1612,6 +1700,31 @@
         var rStart = ((Math.random() * 24) - 12).toFixed(0) + 'deg';
         var rMid = ((Math.random() * 20) - 10).toFixed(0) + 'deg';
         var rEnd = ((Math.random() * 32) - 16).toFixed(0) + 'deg';
+
+        // Posiciona y dispara la boca del cañón en pixel art abajo
+        if (els.xmasCannonMuzzle) {
+          var cannonTilt = Math.max(-14, Math.min(14, (xPercent - 50) * 0.35)).toFixed(1) + 'deg';
+          els.xmasCannonMuzzle.style.setProperty('--cannon-x', xVw);
+          els.xmasCannonMuzzle.style.setProperty('--cannon-tilt', cannonTilt);
+          els.xmasCannonMuzzle.classList.add('is-visible');
+          els.xmasCannonMuzzle.classList.remove('is-firing');
+          void els.xmasCannonMuzzle.offsetWidth;
+          els.xmasCannonMuzzle.classList.add('is-firing');
+
+          if (cannonFireTimer) clearTimeout(cannonFireTimer);
+          cannonFireTimer = setTimeout(function () {
+            if (els.xmasCannonMuzzle) {
+              els.xmasCannonMuzzle.classList.remove('is-firing');
+            }
+          }, 440);
+
+          if (cannonHideTimer) clearTimeout(cannonHideTimer);
+          cannonHideTimer = setTimeout(function () {
+            if (els.xmasCannonMuzzle) {
+              els.xmasCannonMuzzle.classList.remove('is-visible');
+            }
+          }, 2100);
+        }
 
         var projectileEl = document.createElement('div');
         projectileEl.className = 'xmas-surprise-projectile ' + (chosen.isFireworkBurst ? 'is-firework-burst' : 'is-launched');
