@@ -870,16 +870,16 @@
   </div>
 
   <!-- CONTENEDOR PRINCIPAL -->
-  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-12">
 
     <!-- ENCABEZADO LIMPIO: 'Wishlist' arriba, 'Amigo Secreto' y botón 'Copiar lista' -->
-    <header class="border-b border-[#1d2838] pb-6 mb-8">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-cyberCyan mb-1.5">
+    <header class="border-b border-[#1d2838] pb-4 sm:pb-6 mb-5 sm:mb-8">
+      <div class="flex flex-row items-end justify-between gap-2 sm:gap-4">
+        <div class="min-w-0">
+          <p class="font-mono text-[10px] sm:text-sm tracking-[0.18em] sm:tracking-[0.22em] uppercase text-cyberCyan mb-1">
             Wishlist
           </p>
-          <h1 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h1 class="font-mono text-lg sm:text-4xl font-bold tracking-tight text-white truncate">
             Amigo Secreto
           </h1>
         </div>
@@ -887,9 +887,9 @@
         <button
           id="copySummaryBtn"
           type="button"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#141c27]/95 hover:bg-[#1b2636] border border-[#2a394e] hover:border-cyberCyan text-xs sm:text-sm font-mono text-slate-100 transition-all cursor-pointer active:scale-[0.98]"
+          class="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#141c27]/95 hover:bg-[#1b2636] border border-[#2a394e] hover:border-cyberCyan text-[11px] sm:text-sm font-mono text-slate-100 transition-all cursor-pointer active:scale-[0.98]"
         >
-          <svg class="w-4 h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyberCyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <rect x="9" y="9" width="13" height="13" rx="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -898,47 +898,47 @@
       </div>
     </header>
 
-    <!-- VITRINA INTERACTIVA TIPO MASTER-DETAIL -->
-    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    <!-- VITRINA INTERACTIVA TIPO MASTER-DETAIL (2 COLUMNAS EN MÓVIL Y ESCRITORIO) -->
+    <main class="grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
 
       <!-- Columna izquierda: 5 regalos -->
-      <section class="lg:col-span-5 space-y-3" aria-label="Lista de 5 regalos referenciales">
-        <div class="flex items-center justify-between px-1 mb-2">
-          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">
-            05 opciones referenciales
+      <section class="col-span-5 space-y-2 sm:space-y-3" aria-label="Lista de 5 regalos referenciales">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 px-0.5 sm:px-1 mb-1.5 sm:mb-2">
+          <span class="font-mono text-[9px] sm:text-xs uppercase tracking-wider text-slate-400">
+            05 opciones
           </span>
-          <span class="font-mono text-[11px] text-slate-500">
-            Pasa el mouse o toca
+          <span class="font-mono text-[9px] sm:text-[11px] text-slate-500 truncate">
+            Toca o pasa el cursor
           </span>
         </div>
 
-        <div id="giftListContainer" class="space-y-3">
+        <div id="giftListContainer" class="space-y-2 sm:space-y-3">
           <!-- Renderizado dinámicamente por JavaScript -->
         </div>
       </section>
 
       <!-- Columna derecha: Previsualización detallada del regalo seleccionado -->
-      <section id="previewSection" class="lg:col-span-7 lg:sticky lg:top-6" aria-label="Previsualización del regalo">
-        <div class="hud-frame rounded-xl p-5 sm:p-6 overflow-hidden">
+      <section id="previewSection" class="col-span-7 sticky top-3 sm:top-6" aria-label="Previsualización del regalo">
+        <div class="hud-frame rounded-xl p-2.5 sm:p-6 overflow-hidden">
           <span class="hud-corner hud-tl"></span>
           <span class="hud-corner hud-tr"></span>
           <span class="hud-corner hud-bl"></span>
           <span class="hud-corner hud-br"></span>
 
-          <div id="previewContent" class="space-y-5">
+          <div id="previewContent" class="space-y-2.5 sm:space-y-5">
             <!-- Encabezado de categoría y tienda -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2838] pb-3">
-              <div class="flex items-center gap-2">
-                <span id="previewCode" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#1d2838] pb-2 sm:pb-3">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <span id="previewCode" class="font-mono text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">
                   01
                 </span>
-                <span id="previewCategory" class="font-mono text-xs text-cyberGreen bg-cyberGreen/10 border border-cyberGreen/30 px-2.5 py-0.5 rounded">
+                <span id="previewCategory" class="font-mono text-[10px] sm:text-xs text-cyberGreen bg-cyberGreen/10 border border-cyberGreen/30 px-1.5 sm:px-2.5 py-0.5 rounded">
                   Videojuego PC
                 </span>
               </div>
 
-              <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
-                <span>TIENDA:</span>
+              <div class="flex items-center gap-1 sm:gap-2 font-mono text-[10px] sm:text-xs text-slate-400">
+                <span class="hidden sm:inline">TIENDA:</span>
                 <span id="previewStore" class="text-slate-100 font-semibold">Steam</span>
               </div>
             </div>
@@ -951,33 +951,33 @@
                 alt=""
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
-              <div id="previewSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center"></div>
+              <div id="previewSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-2 sm:p-4 text-center"></div>
 
-              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-[#080b10]/90 backdrop-blur-sm border border-[#2a394e] font-mono text-xs sm:text-sm text-cyberCyan shadow-lg">
-                <span class="text-slate-400 text-[11px] mr-1">REF:</span>
+              <div class="absolute bottom-1.5 right-1.5 sm:bottom-3 sm:right-3 px-2 py-1 sm:px-3 sm:py-1.5 rounded-md bg-[#080b10]/90 backdrop-blur-sm border border-[#2a394e] font-mono text-[10px] sm:text-sm text-cyberCyan shadow-lg">
+                <span class="hidden sm:inline text-slate-400 text-[11px] mr-1">REF:</span>
                 <span id="previewPrice" class="font-semibold">Ver en Steam</span>
               </div>
             </div>
 
             <!-- Información y especificaciones -->
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <h2 id="previewTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+            <div class="space-y-1.5 sm:space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-3">
+                <h2 id="previewTitle" class="text-xs sm:text-2xl font-bold text-white leading-snug">
                   Warhammer 40,000: Space Marine 2
                 </h2>
-                <span id="previewFavPill" class="hidden shrink-0 font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-amber-500/15 text-cyberAmber border border-amber-500/40">
+                <span id="previewFavPill" class="hidden self-start shrink-0 font-mono text-[9px] sm:text-[11px] uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-amber-500/15 text-cyberAmber border border-amber-500/40">
                   ★ Top Pick
                 </span>
               </div>
 
-              <p id="previewDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+              <p id="previewDescription" class="text-[11px] sm:text-base text-slate-300 leading-snug sm:leading-relaxed"></p>
 
-              <div id="previewSpecs" class="flex flex-wrap gap-2 pt-1"></div>
+              <div id="previewSpecs" class="flex flex-wrap gap-1 sm:gap-2 pt-0.5 sm:pt-1"></div>
             </div>
 
             <!-- Botón limpio 'Ver producto' sin mostrar la URL completa -->
-            <div class="pt-4 border-t border-[#1d2838] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="font-mono text-xs text-slate-400 flex items-center gap-2">
+            <div class="pt-2.5 sm:pt-4 border-t border-[#1d2838] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+              <div class="hidden sm:flex font-mono text-xs text-slate-400 items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
                 <span>Enlace directo del producto</span>
               </div>
@@ -987,7 +987,7 @@
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="cta-link-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-mono text-sm font-semibold tracking-wide text-center"
+                class="cta-link-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-3 rounded-lg font-mono text-[11px] sm:text-sm font-semibold tracking-wide text-center"
               >
                 <span>Ver producto</span>
                 <span aria-hidden="true" class="text-cyberCyan">↗</span>
@@ -1406,24 +1406,24 @@
           card.setAttribute('tabindex', '0');
           card.setAttribute('role', 'button');
           card.setAttribute('aria-pressed', String(isActive));
-          card.className = 'gift-card rounded-xl p-4 cursor-pointer select-none focus:outline-none ' + (isActive ? 'is-active' : '');
+          card.className = 'gift-card rounded-lg sm:rounded-xl p-2.5 sm:p-4 cursor-pointer select-none focus:outline-none ' + (isActive ? 'is-active' : '');
 
           var topRow = document.createElement('div');
-          topRow.className = 'flex items-center justify-between gap-2 mb-1.5';
+          topRow.className = 'flex items-center justify-between gap-1 mb-1 sm:mb-1.5';
 
           var leftMeta = document.createElement('div');
-          leftMeta.className = 'flex items-center gap-2';
+          leftMeta.className = 'flex items-center gap-1 sm:gap-2 min-w-0';
 
           var numBadge = document.createElement('span');
-          numBadge.className = 'font-mono text-xs font-bold ' + (isActive ? 'text-cyberCyan' : 'text-slate-400');
+          numBadge.className = 'font-mono text-[10px] sm:text-xs font-bold ' + (isActive ? 'text-cyberCyan' : 'text-slate-400');
           numBadge.textContent = gift.num;
 
           var sep = document.createElement('span');
-          sep.className = 'text-slate-600 text-xs';
+          sep.className = 'hidden sm:inline text-slate-600 text-xs';
           sep.textContent = '//';
 
           var storeBadge = document.createElement('span');
-          storeBadge.className = 'font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#080b10] border border-[#1d2838] text-slate-300';
+          storeBadge.className = 'font-mono text-[9px] sm:text-[11px] uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-[#080b10] border border-[#1d2838] text-slate-300 truncate';
           storeBadge.textContent = gift.store;
 
           leftMeta.appendChild(numBadge);
@@ -1435,11 +1435,11 @@
           favBtn.title = isFav ? 'Favorito principal' : 'Marcar como favorito';
           favBtn.setAttribute('aria-label', isFav ? 'Quitar favorito' : 'Marcar como favorito');
           favBtn.className =
-            'inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] border transition-colors cursor-pointer ' +
+            'shrink-0 inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded font-mono text-[10px] sm:text-[11px] border transition-colors cursor-pointer ' +
             (isFav
               ? 'bg-amber-500/15 border-amber-500/50 text-cyberAmber'
               : 'bg-transparent border-transparent text-slate-500 hover:text-cyberAmber hover:border-amber-500/30');
-          favBtn.textContent = isFav ? '★ Top Pick' : '☆';
+          favBtn.textContent = isFav ? '★' : '☆';
 
           favBtn.addEventListener('click', function (ev) {
             ev.stopPropagation();
@@ -1453,14 +1453,14 @@
           topRow.appendChild(favBtn);
 
           var titleEl = document.createElement('h3');
-          titleEl.className = 'text-sm sm:text-base font-semibold leading-snug ' + (isActive ? 'text-white' : 'text-slate-200');
+          titleEl.className = 'text-[11px] sm:text-base font-semibold leading-tight sm:leading-snug ' + (isActive ? 'text-white' : 'text-slate-200');
           titleEl.textContent = gift.title;
 
           var bottomRow = document.createElement('div');
-          bottomRow.className = 'flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#1d2838]/80 font-mono text-[11px]';
+          bottomRow.className = 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 mt-1.5 sm:mt-2 pt-1.5 sm:pt-2 border-t border-[#1d2838]/80 font-mono text-[9px] sm:text-[11px]';
 
           var catEl = document.createElement('span');
-          catEl.className = 'text-cyberGreen';
+          catEl.className = 'text-cyberGreen truncate';
           catEl.textContent = gift.category;
 
           var priceEl = document.createElement('span');
@@ -1483,16 +1483,16 @@
             }
           });
 
-          // Clic o toque selecciona y en móvil acerca a la previsualización
+          // Clic o toque selecciona y actualiza la previsualización sin forzar salto brusco en celular
           card.addEventListener('click', function () {
-            selectGift(index, window.innerWidth < 1024);
+            selectGift(index, false);
           });
 
           // Soporte para teclado (Enter / Espacio)
           card.addEventListener('keydown', function (ev) {
             if (ev.key === 'Enter' || ev.key === ' ') {
               ev.preventDefault();
-              selectGift(index, window.innerWidth < 1024);
+              selectGift(index, false);
             }
           });
 
@@ -1530,7 +1530,7 @@
         els.previewSpecs.innerHTML = '';
         gift.specs.forEach(function (spec) {
           var chip = document.createElement('span');
-          chip.className = 'font-mono text-[11px] px-2.5 py-1 rounded bg-[#080b10]/90 border border-[#1d2838] text-slate-300';
+          chip.className = 'font-mono text-[9px] sm:text-[11px] px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded bg-[#080b10]/90 border border-[#1d2838] text-slate-300';
           chip.textContent = spec;
           els.previewSpecs.appendChild(chip);
         });
