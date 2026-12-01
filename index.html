@@ -194,6 +194,254 @@
       box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
       transform: translateY(-2px);
     }
+
+    /* Capa frontal de animación sutil: nunca bloquea clics ni selección de texto */
+    .foreground-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fg-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .fg-scene.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fg-sprite {
+      position: absolute;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Trayectorias suaves para los 4 calzados sonrientes (uno tras otro) */
+    @keyframes shoePassLR {
+      0% {
+        opacity: 0;
+        transform: translate3d(-16vw, 0, 0) rotate(-10deg) scale(0.95);
+      }
+      14% {
+        opacity: 0.78;
+      }
+      50% {
+        opacity: 0.82;
+        transform: translate3d(52vw, -18px, 0) rotate(8deg) scale(1);
+      }
+      86% {
+        opacity: 0.78;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(118vw, 6px, 0) rotate(-8deg) scale(0.95);
+      }
+    }
+
+    @keyframes shoePassDiag {
+      0% {
+        opacity: 0;
+        transform: translate3d(-16vw, 18px, 0) rotate(-12deg);
+      }
+      16% {
+        opacity: 0.76;
+      }
+      50% {
+        opacity: 0.82;
+        transform: translate3d(54vw, -36px, 0) rotate(10deg);
+      }
+      86% {
+        opacity: 0.76;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(118vw, -58px, 0) rotate(-10deg);
+      }
+    }
+
+    .anim-shoe-1 {
+      top: 18%;
+      left: 0;
+      animation: shoePassLR 10.5s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;
+    }
+
+    .anim-shoe-2 {
+      top: 34%;
+      left: 0;
+      animation: shoePassDiag 10.5s cubic-bezier(0.37, 0, 0.63, 1) 2.6s infinite;
+    }
+
+    .anim-shoe-3 {
+      top: 62%;
+      left: 0;
+      animation: shoePassLR 10.5s cubic-bezier(0.37, 0, 0.63, 1) 5.2s infinite;
+    }
+
+    .anim-shoe-4 {
+      top: 76%;
+      left: 0;
+      animation: shoePassDiag 10.5s cubic-bezier(0.37, 0, 0.63, 1) 7.8s infinite;
+    }
+
+    /* Trayectorias onduladas sutiles para personajes marinos (Chao Pescao!) */
+    @keyframes seaWaveDrift {
+      0% {
+        opacity: 0;
+        transform: translate3d(-14vw, 0, 0) rotate(-4deg);
+      }
+      15% {
+        opacity: 0.75;
+      }
+      35% {
+        transform: translate3d(32vw, -16px, 0) rotate(5deg);
+      }
+      65% {
+        transform: translate3d(72vw, 14px, 0) rotate(-5deg);
+      }
+      86% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(116vw, -6px, 0) rotate(3deg);
+      }
+    }
+
+    @keyframes seaReverseDrift {
+      0% {
+        opacity: 0;
+        transform: translate3d(114vw, 0, 0) rotate(4deg);
+      }
+      15% {
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate3d(48vw, 18px, 0) rotate(-5deg);
+      }
+      86% {
+        opacity: 0.72;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-16vw, -10px, 0) rotate(3deg);
+      }
+    }
+
+    .anim-sea-1 { top: 15%; left: 0; animation: seaWaveDrift 12s ease-in-out 0s infinite; }
+    .anim-sea-2 { top: 29%; left: 0; animation: seaReverseDrift 13s ease-in-out 2s infinite; }
+    .anim-sea-3 { top: 47%; left: 0; animation: seaWaveDrift 11.5s ease-in-out 4s infinite; }
+    .anim-sea-4 { top: 64%; left: 0; animation: seaReverseDrift 12.5s ease-in-out 6s infinite; }
+    .anim-sea-5 { top: 76%; left: 0; animation: seaWaveDrift 13.5s ease-in-out 8s infinite; }
+    .anim-sea-6 { top: 84%; left: 0; animation: seaReverseDrift 11s ease-in-out 9.5s infinite; }
+
+    /* Objetos de gimnasio pasando sutilmente por la pantalla */
+    @keyframes gymItemGlide {
+      0% {
+        opacity: 0;
+        transform: translate3d(-14vw, 12px, 0) rotate(-8deg);
+      }
+      15% {
+        opacity: 0.74;
+      }
+      50% {
+        opacity: 0.78;
+        transform: translate3d(52vw, -14px, 0) rotate(7deg);
+      }
+      86% {
+        opacity: 0.74;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(116vw, 4px, 0) rotate(-6deg);
+      }
+    }
+
+    .anim-gym-1 { top: 16%; left: 0; animation: gymItemGlide 11s ease-in-out 0s infinite; }
+    .anim-gym-2 { top: 31%; left: 0; animation: gymItemGlide 12.5s ease-in-out 2.2s infinite; }
+    .anim-gym-3 { top: 53%; left: 0; animation: gymItemGlide 11.8s ease-in-out 4.4s infinite; }
+    .anim-gym-4 { top: 68%; left: 0; animation: gymItemGlide 13s ease-in-out 6.6s infinite; }
+    .anim-gym-5 { top: 80%; left: 0; animation: gymItemGlide 12s ease-in-out 8.8s infinite; }
+
+    /* Panda de gimnasio abajo levantando y bajando la barra repetidamente */
+    .panda-lifter-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 24px;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(22px) scale(0.95);
+      transition: opacity 0.32s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.75));
+    }
+
+    .panda-lifter-wrap.is-lifting {
+      opacity: 0.96;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes barbellPress {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      45%, 55% {
+        transform: translateY(-22px);
+      }
+    }
+
+    @keyframes pandaBodyStrain {
+      0%, 100% {
+        transform: scaleY(1);
+      }
+      50% {
+        transform: scaleY(1.03);
+      }
+    }
+
+    .anim-barbell {
+      animation: barbellPress 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-panda-body {
+      transform-origin: center bottom;
+      animation: pandaBodyStrain 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Audífonos sonrientes y notas musicales en trayectorias ligeras */
+    @keyframes audioNoteFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(-12vw, 10px, 0) rotate(-6deg);
+      }
+      16% {
+        opacity: 0.78;
+      }
+      50% {
+        opacity: 0.82;
+        transform: translate3d(52vw, -16px, 0) rotate(6deg);
+      }
+      85% {
+        opacity: 0.78;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(115vw, -8px, 0) rotate(-5deg);
+      }
+    }
+
+    .anim-audio-1 { top: 18%; left: 0; animation: audioNoteFloat 11s ease-in-out 0s infinite; }
+    .anim-audio-2 { top: 35%; left: 0; animation: audioNoteFloat 10s ease-in-out 2s infinite; }
+    .anim-audio-3 { top: 54%; left: 0; animation: audioNoteFloat 12s ease-in-out 4s infinite; }
+    .anim-audio-4 { top: 72%; left: 0; animation: audioNoteFloat 10.5s ease-in-out 6s infinite; }
+    .anim-audio-5 { top: 82%; left: 0; animation: audioNoteFloat 11.5s ease-in-out 8s infinite; }
   </style>
 </head>
 <body class="min-h-screen antialiased relative">
@@ -353,6 +601,240 @@
     </div>
 
     <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- CAPA FRONTAL DE ANIMACIÓN SUTIL (NO BLOQUEA CLICS NI LECTURA) -->
+  <div id="foregroundStage" class="foreground-stage" aria-hidden="true">
+
+    <!-- 1) Regalo 2 (Secador de zapatillas): 4 calzados sonrientes pasando uno tras otro -->
+    <div class="fg-scene" data-fg-index="1">
+      <!-- Calzado 1: morado sonriente -->
+      <svg class="fg-sprite anim-shoe-1 w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 110 110" fill="none">
+        <path d="M22 42c0-10 9-17 22-17h18c10 0 17 6 19 15l8 22c4 10-2 22-13 25l-38 9c-11 3-22-5-22-16V42z" fill="#a78bfa" stroke="#3b285c" stroke-width="4"/>
+        <path d="M24 34c8 6 28 6 38 0" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="52" cy="64" r="3.5" fill="#2e1065"/>
+        <circle cx="71" cy="60" r="3.5" fill="#2e1065"/>
+        <path d="M58 68c2 4 8 4 10-1" stroke="#2e1065" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="47" cy="70" rx="4" ry="2.5" fill="#fbcfe8" opacity="0.8"/>
+        <ellipse cx="76" cy="66" rx="4" ry="2.5" fill="#fbcfe8" opacity="0.8"/>
+      </svg>
+
+      <!-- Calzado 2: rosado con lazo sonriente -->
+      <svg class="fg-sprite anim-shoe-2 w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 110 110" fill="none">
+        <path d="M20 56c-2-13 9-25 25-27l24-3c14-2 26 8 25 22l-2 18c-1 10-10 18-20 19l-36 3c-10 1-15-6-16-14v-18z" fill="#f9a8d4" stroke="#6b2147" stroke-width="4"/>
+        <ellipse cx="56" cy="44" rx="18" ry="9" fill="#9d174d" opacity="0.75"/>
+        <path d="M46 42l10 3-10 4zM66 42l-10 3 10 4z" fill="#fbcfe8" stroke="#6b2147" stroke-width="2.5"/>
+        <circle cx="44" cy="66" r="3.5" fill="#4a1530"/>
+        <circle cx="64" cy="64" r="3.5" fill="#4a1530"/>
+        <path d="M50 71c2 4 8 3 10-1" stroke="#4a1530" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Calzado 3: verde con cordones sonriente -->
+      <svg class="fg-sprite anim-shoe-3 w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 110 110" fill="none">
+        <path d="M22 38c0-9 8-16 18-16h20c9 0 16 6 18 15l8 24c3 11-3 22-14 25l-36 9c-11 3-22-5-22-16V38z" fill="#86efac" stroke="#1e3a2f" stroke-width="4"/>
+        <path d="M36 42c6-5 16-5 22 0M38 50c6-5 16-5 22 0" stroke="#fef9c3" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="52" cy="66" r="3.5" fill="#14532d"/>
+        <circle cx="71" cy="62" r="3.5" fill="#14532d"/>
+        <path d="M58 70c2 4 8 4 10-1" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Calzado 4: amarillo sonriente -->
+      <svg class="fg-sprite anim-shoe-4 w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 110 110" fill="none">
+        <path d="M28 42c0-9 8-16 18-16h16c9 0 16 7 16 16v6l10 16c6 9 1 22-10 25l-36 8c-11 2-22-6-22-17V42z" fill="#fde047" stroke="#5c4312" stroke-width="4"/>
+        <path d="M28 44c12 6 38 6 50 0" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="48" cy="68" r="3.5" fill="#422006"/>
+        <circle cx="67" cy="65" r="3.5" fill="#422006"/>
+        <path d="M54 73c2 4 8 4 10-1" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- 2) Regalo 3 (Chao Pescao!): personajes marinos pasando en trayectoria ondulada -->
+    <div class="fg-scene" data-fg-index="2">
+      <!-- Ballena celeste -->
+      <svg class="fg-sprite anim-sea-1 w-16 h-14 sm:w-20 sm:h-16" viewBox="0 0 120 90" fill="none">
+        <path d="M18 48c0-20 18-32 40-32 20 0 34 12 36 26l14-8-4 14 4 14-14-8c-2 14-16 24-36 24-22 0-40-12-40-32z" fill="#22d3ee" stroke="#0f2942" stroke-width="3.5"/>
+        <path d="M24 54c12 12 44 12 66 0" fill="#cffafe" opacity="0.75"/>
+        <circle cx="42" cy="43" r="3.5" fill="#0f172a"/>
+        <path d="M47 49c2 3 6 3 8 0" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Pulpo naranja -->
+      <svg class="fg-sprite anim-sea-2 w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 100 100" fill="none">
+        <path d="M24 46c0-16 12-28 26-28s26 12 26 28c0 9-4 16-10 20 3 7 0 15-6 17-4 1-7-3-7-8-2 5-6 9-10 8-5-1-8-8-5-16-6-4-8-11-8-19z" fill="#ea580c" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="40" cy="44" r="3.2" fill="#1c1917"/>
+        <circle cx="60" cy="44" r="3.2" fill="#1c1917"/>
+        <path d="M46 51c2 3 6 3 8 0" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Estrella de mar amarilla -->
+      <svg class="fg-sprite anim-sea-3 w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 100 100" fill="none">
+        <path d="M50 14l10 22 24 3-17 17 4 24-21-11-21 11 4-24-17-17 24-3 10-22z" fill="#facc15" stroke="#422006" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="42" cy="47" r="3" fill="#422006"/>
+        <circle cx="58" cy="47" r="3" fill="#422006"/>
+        <path d="M46 54c2 3 6 3 8 0" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Pez payaso -->
+      <svg class="fg-sprite anim-sea-4 w-16 h-12 sm:w-20 sm:h-14" viewBox="0 0 120 84" fill="none">
+        <path d="M20 42c6-18 28-26 52-20l22-10-6 30 6 30-22-10c-24 6-46-2-52-20z" fill="#fb923c" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M44 22c5 13 5 27 0 40M64 20c5 15 5 29 0 44" stroke="#fff7ed" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="33" cy="39" r="3" fill="#1c1917"/>
+        <path d="M36 46c2 2.5 5 2.5 7 0" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Tiburón azul -->
+      <svg class="fg-sprite anim-sea-5 w-16 h-12 sm:w-20 sm:h-14" viewBox="0 0 120 84" fill="none">
+        <path d="M54 18l8 16c18 2 30 10 34 18l16-8-5 14 5 14-16-8c-8 8-24 12-44 10-20-2-34-12-34-26 0-12 10-20 22-22l14-12z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M24 56c16 8 42 8 62-2" fill="#fef9c3" opacity="0.8"/>
+        <circle cx="36" cy="44" r="3" fill="#0f172a"/>
+        <path d="M39 50c2 2.5 5 2.5 7 0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Cangrejo rojo -->
+      <svg class="fg-sprite anim-sea-6 w-14 h-12 sm:w-16 sm:h-14" viewBox="0 0 110 86" fill="none">
+        <ellipse cx="55" cy="50" rx="26" ry="18" fill="#ef4444" stroke="#450a0a" stroke-width="3.5"/>
+        <path d="M34 36c-10-12-22-10-22 0 0 7 8 10 16 8M76 36c10-12 22-10 22 0 0 7-8 10-16 8" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+        <path d="M34 36c-10-12-22-10-22 0 0 7 8 10 16 8M76 36c10-12 22-10 22 0 0 7-8 10-16 8" stroke="#450a0a" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="47" cy="48" r="3" fill="#1c1917"/>
+        <circle cx="63" cy="48" r="3" fill="#1c1917"/>
+        <path d="M51 55c2 2.5 6 2.5 8 0" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- 3) Regalo 4 (Bandas elásticas / Gimnasio): objetos de gimnasio pasando + panda levantando barra -->
+    <div class="fg-scene" data-fg-index="3">
+      <!-- Cronómetro -->
+      <svg class="fg-sprite anim-gym-1 w-12 h-14 sm:w-14 sm:h-16" viewBox="0 0 80 96" fill="none">
+        <rect x="34" y="6" width="12" height="8" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="40" cy="54" r="32" fill="#fde047" stroke="#312e81" stroke-width="4.5"/>
+        <circle cx="31" cy="50" r="2.8" fill="#1e1b4b"/>
+        <circle cx="49" cy="50" r="2.8" fill="#1e1b4b"/>
+        <path d="M36 58c2 3 6 3 8 0" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Mancuerna -->
+      <svg class="fg-sprite anim-gym-2 w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 100 100" fill="none">
+        <rect x="24" y="44" width="52" height="12" rx="4" transform="rotate(-32 50 50)" fill="#a78bfa" stroke="#1e1b4b" stroke-width="3.5"/>
+        <rect x="18" y="24" width="18" height="32" rx="6" transform="rotate(-32 27 40)" fill="#38bdf8" stroke="#1e1b4b" stroke-width="3.5"/>
+        <rect x="64" y="44" width="18" height="32" rx="6" transform="rotate(-32 73 60)" fill="#f472b6" stroke="#1e1b4b" stroke-width="3.5"/>
+      </svg>
+
+      <!-- Botella de agua -->
+      <svg class="fg-sprite anim-gym-3 w-12 h-14 sm:w-14 sm:h-16" viewBox="0 0 80 100" fill="none">
+        <rect x="26" y="10" width="28" height="10" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+        <rect x="20" y="20" width="40" height="68" rx="10" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5"/>
+        <path d="M22 46h36M22 66h36" stroke="#e0f2fe" stroke-width="3" stroke-dasharray="5 4"/>
+        <circle cx="33" cy="55" r="2.6" fill="#0f172a"/>
+        <circle cx="47" cy="55" r="2.6" fill="#0f172a"/>
+        <path d="M37 61c2 2.5 4 2.5 6 0" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Pesa rusa (kettlebell) -->
+      <svg class="fg-sprite anim-gym-4 w-12 h-14 sm:w-14 sm:h-16" viewBox="0 0 84 96" fill="none">
+        <path d="M26 36V24c0-9 7-16 16-16s16 7 16 16v12" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+        <path d="M26 36V24c0-9 7-16 16-16s16 7 16 16v12" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        <rect x="16" y="34" width="52" height="52" rx="18" fill="#fb923c" stroke="#431407" stroke-width="3.5"/>
+        <circle cx="35" cy="58" r="3" fill="#1c1917"/>
+        <circle cx="49" cy="58" r="3" fill="#1c1917"/>
+        <path d="M39 65c2 2.5 4 2.5 6 0" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Manzana con cinta métrica -->
+      <svg class="fg-sprite anim-gym-5 w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 84 84" fill="none">
+        <path d="M42 22c0-7 5-12 11-12" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M20 44c0-13 10-20 22-17 12-3 22 4 22 17 0 17-10 28-22 28-12 0-22-11-22-28z" fill="#ef4444" stroke="#450a0a" stroke-width="3.5"/>
+        <rect x="16" y="42" width="52" height="10" rx="3" fill="#facc15" stroke="#422006" stroke-width="2.8"/>
+        <circle cx="36" cy="47" r="2.2" fill="#422006"/>
+        <circle cx="48" cy="47" r="2.2" fill="#422006"/>
+      </svg>
+    </div>
+
+    <!-- Panda de gimnasio abajo levantando y bajando la barra al pasar el mouse por la banda elástica -->
+    <div id="pandaGymLifter" class="panda-lifter-wrap" aria-hidden="true">
+      <div class="bg-[#0e141c]/90 border border-cyberCyan/50 rounded-xl px-3 py-2.5 shadow-2xl">
+        <svg class="w-28 h-28 sm:w-32 sm:h-32 overflow-visible" viewBox="0 0 150 140" fill="none">
+          <!-- Cuerpo del panda -->
+          <g class="anim-panda-body">
+            <!-- Piernas -->
+            <ellipse cx="58" cy="118" rx="13" ry="10" fill="#1e293b" stroke="#090d16" stroke-width="3"/>
+            <ellipse cx="92" cy="118" rx="13" ry="10" fill="#1e293b" stroke="#090d16" stroke-width="3"/>
+            <!-- Torso -->
+            <ellipse cx="75" cy="96" rx="25" ry="22" fill="#f8fafc" stroke="#090d16" stroke-width="3.5"/>
+            <path d="M52 92c8 8 38 8 46 0v14c-10 8-36 8-46 0V92z" fill="#1e293b"/>
+            <!-- Cabeza -->
+            <circle cx="75" cy="56" r="26" fill="#f8fafc" stroke="#090d16" stroke-width="3.5"/>
+            <!-- Orejas -->
+            <circle cx="52" cy="34" r="9.5" fill="#1e293b" stroke="#090d16" stroke-width="3"/>
+            <circle cx="98" cy="34" r="9.5" fill="#1e293b" stroke="#090d16" stroke-width="3"/>
+            <!-- Cinta deportiva en la frente -->
+            <path d="M50 47c14 5 36 5 50 0" stroke="#00f0ff" stroke-width="5" stroke-linecap="round"/>
+            <!-- Manchas de ojos y expresión concentrada -->
+            <ellipse cx="64" cy="58" rx="6.5" ry="7.5" transform="rotate(-10 64 58)" fill="#1e293b"/>
+            <ellipse cx="86" cy="58" rx="6.5" ry="7.5" transform="rotate(10 86 58)" fill="#1e293b"/>
+            <circle cx="65" cy="57" r="2.2" fill="#ffffff"/>
+            <circle cx="85" cy="57" r="2.2" fill="#ffffff"/>
+            <ellipse cx="75" cy="64" rx="4" ry="2.8" fill="#090d16"/>
+            <path d="M70 70l5-2.5 5 2.5" stroke="#090d16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Barra y discos subiendo y bajando -->
+          <g class="anim-barbell">
+            <!-- Brazos sujetando la barra -->
+            <path d="M52 88c-4-8-2-18 4-22M98 88c4-8 2-18-4-22" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+            <!-- Barra horizontal -->
+            <line x1="16" y1="62" x2="134" y2="62" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Discos izquierdo y derecho -->
+            <rect x="18" y="42" width="13" height="40" rx="4" fill="#38bdf8" stroke="#090d16" stroke-width="3"/>
+            <rect x="119" y="42" width="13" height="40" rx="4" fill="#38bdf8" stroke="#090d16" stroke-width="3"/>
+          </g>
+        </svg>
+        <p class="font-mono text-[10px] text-center text-cyberCyan tracking-wider uppercase mt-0.5">
+          Gym Mode
+        </p>
+      </div>
+    </div>
+
+    <!-- 4) Regalo 5 (Audífonos): audífonos/estuche sonriente y notas musicales -->
+    <div class="fg-scene" data-fg-index="4">
+      <!-- Audífonos y estuche sonriente -->
+      <svg class="fg-sprite anim-audio-1 w-14 h-16 sm:w-16 sm:h-20" viewBox="0 0 96 112" fill="none">
+        <path d="M34 54V26c0-8 12-8 12 0v28M50 54V26c0-8 12-8 12 0v28" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+        <path d="M34 54V26c0-8 12-8 12 0v28M50 54V26c0-8 12-8 12 0v28" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="22" y="54" width="52" height="44" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+        <circle cx="38" cy="72" r="6" fill="#0f172a"/>
+        <circle cx="58" cy="72" r="6" fill="#0f172a"/>
+        <circle cx="36" cy="70" r="2.2" fill="#ffffff"/>
+        <circle cx="56" cy="70" r="2.2" fill="#ffffff"/>
+        <path d="M42 84c3 5 9 5 12 0" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Nota musical doble cian -->
+      <svg class="fg-sprite anim-audio-2 w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none">
+        <path d="M26 56V20l34-7v36" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="20" cy="58" rx="8" ry="6" transform="rotate(-15 20 58)" fill="#00f0ff"/>
+        <ellipse cx="54" cy="51" rx="8" ry="6" transform="rotate(-15 54 51)" fill="#00f0ff"/>
+      </svg>
+
+      <!-- Nota musical verde esmeralda -->
+      <svg class="fg-sprite anim-audio-3 w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 72 72" fill="none">
+        <path d="M28 52V18l20 6" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="22" cy="54" rx="8" ry="6" transform="rotate(-15 22 54)" fill="#10b981"/>
+      </svg>
+
+      <!-- Nota musical ámbar -->
+      <svg class="fg-sprite anim-audio-4 w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 72 72" fill="none">
+        <path d="M28 52V18l20 6" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="22" cy="54" rx="8" ry="6" transform="rotate(-15 22 54)" fill="#f59e0b"/>
+      </svg>
+
+      <!-- Nota musical doble cian/verde -->
+      <svg class="fg-sprite anim-audio-5 w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none">
+        <path d="M26 56V20l34-7v36" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="20" cy="58" rx="8" ry="6" transform="rotate(-15 20 58)" fill="#00f0ff"/>
+        <ellipse cx="54" cy="51" rx="8" ry="6" transform="rotate(-15 54 51)" fill="#10b981"/>
+      </svg>
+    </div>
+
   </div>
 
   <!-- CONTENEDOR PRINCIPAL -->
@@ -579,6 +1061,8 @@
         copySummaryBtn: document.getElementById('copySummaryBtn'),
         giftListContainer: document.getElementById('giftListContainer'),
         ambientLayers: document.querySelectorAll('.ambient-layer'),
+        fgScenes: document.querySelectorAll('.fg-scene'),
+        pandaGymLifter: document.getElementById('pandaGymLifter'),
         bgSpaceMarineImg: document.getElementById('bgSpaceMarineImg'),
         bgSpaceMarineFallback: document.getElementById('bgSpaceMarineFallback'),
         previewSection: document.getElementById('previewSection'),
@@ -706,37 +1190,62 @@
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return;
-          if (typeof parsed.favoriteId === 'string') state.favoriteId = parsed.favoriteId;
-          if (typeof parsed.activeIndex === 'number' && parsed.activeIndex >= 0 && parsed.activeIndex < GIFTS.length) {
-            state.activeIndex = parsed.activeIndex;
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.activeIndex === 'number' && parsed.activeIndex >= 0 && parsed.activeIndex < GIFTS.length) {
+              state.activeIndex = parsed.activeIndex;
+            }
+            if (typeof parsed.favoriteId === 'string') {
+              state.favoriteId = parsed.favoriteId;
+            }
           }
         } catch (err) {
-          // Ignorar errores de almacenamiento
+          // Ignorar errores de acceso a localStorage o JSON inválido
         }
       }
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            favoriteId: state.favoriteId,
-            activeIndex: state.activeIndex
+            activeIndex: state.activeIndex,
+            favoriteId: state.favoriteId
           }));
         } catch (err) {
-          // Ignorar errores de cuota o modo privado
+          // Ignorar errores si localStorage no está disponible
         }
       }
 
-      // Cambiar capa de fondo ambiental según el regalo activo
+      // Cambiar capa de fondo ambiental y capa frontal sutil según el regalo activo
       function updateAmbientBackground(activeIndex) {
-        if (!els.ambientLayers || !els.ambientLayers.length) return;
-        for (var i = 0; i < els.ambientLayers.length; i++) {
-          var layer = els.ambientLayers[i];
-          var idx = parseInt(layer.getAttribute('data-ambient-index'), 10);
-          if (idx === activeIndex) {
-            layer.classList.add('is-visible');
+        if (els.ambientLayers && els.ambientLayers.length) {
+          for (var i = 0; i < els.ambientLayers.length; i++) {
+            var layer = els.ambientLayers[i];
+            var idx = parseInt(layer.getAttribute('data-ambient-index'), 10);
+            if (idx === activeIndex) {
+              layer.classList.add('is-visible');
+            } else {
+              layer.classList.remove('is-visible');
+            }
+          }
+        }
+
+        if (els.fgScenes && els.fgScenes.length) {
+          for (var j = 0; j < els.fgScenes.length; j++) {
+            var scene = els.fgScenes[j];
+            var fgIdx = parseInt(scene.getAttribute('data-fg-index'), 10);
+            if (fgIdx === activeIndex) {
+              scene.classList.add('is-active');
+            } else {
+              scene.classList.remove('is-active');
+            }
+          }
+        }
+
+        // Muestra al panda levantando la barra cuando se selecciona o pasa el mouse por las bandas elásticas (índice 3)
+        if (els.pandaGymLifter) {
+          if (activeIndex === 3) {
+            els.pandaGymLifter.classList.add('is-lifting');
           } else {
-            layer.classList.remove('is-visible');
+            els.pandaGymLifter.classList.remove('is-lifting');
           }
         }
       }
@@ -819,12 +1328,12 @@
 
           card.appendChild(topRow);
           card.appendChild(titleEl);
-          card.appendChild(bottomRow);
-
-          // Hover con el mouse cambia la previsualización y el fondo
+          // Hover con el mouse cambia la previsualización, el fondo y la animación frontal
           card.addEventListener('mouseenter', function () {
             if (state.activeIndex !== index) {
               selectGift(index, false);
+            } else if (index === 3 && els.pandaGymLifter) {
+              els.pandaGymLifter.classList.add('is-lifting');
             }
           });
 
