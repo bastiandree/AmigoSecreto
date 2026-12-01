@@ -979,16 +979,63 @@
                 <span>Enlace directo del producto</span>
               </div>
 
-              <a
-                id="previewLinkBtn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cta-link-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-3 rounded-lg font-mono text-[11px] sm:text-sm font-semibold tracking-wide text-center"
-              >
-                <span>Ver producto</span>
-                <span aria-hidden="true" class="text-cyberCyan">↗</span>
-              </a>
+              <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <button
+                  id="steamGiftGuideBtn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="steamGiftGuidePanel"
+                  class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-3 rounded-lg font-mono text-[11px] sm:text-sm font-medium bg-[#141c27]/95 hover:bg-[#1b2636] text-cyberGreen border border-cyberGreen/45 hover:border-cyberGreen transition-all cursor-pointer active:scale-[0.98]"
+                >
+                  <span aria-hidden="true">?</span>
+                  <span>Cómo regalar en Steam</span>
+                </button>
+
+                <a
+                  id="previewLinkBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cta-link-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-3 rounded-lg font-mono text-[11px] sm:text-sm font-semibold tracking-wide text-center"
+                >
+                  <span>Ver producto</span>
+                  <span aria-hidden="true" class="text-cyberCyan">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tutorial desplegable para regalar el juego en Steam -->
+            <div
+              id="steamGiftGuidePanel"
+              class="hidden rounded-lg bg-[#080b10]/95 border border-cyberGreen/35 p-3 sm:p-4 space-y-2.5 text-[11px] sm:text-xs text-slate-300"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2838] pb-2">
+                <span class="font-mono font-semibold text-cyberGreen uppercase tracking-wider">
+                  Cómo regalar en Steam
+                </span>
+                <span id="steamUserHint" class="font-mono text-[10px] sm:text-xs text-slate-200">
+                  Usuario: <strong class="text-white">Huachimingo</strong>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded bg-[#0e141c] border border-[#1d2838] px-2.5 py-2">
+                <div class="font-mono text-[11px] sm:text-xs text-slate-300">
+                  Código de amigo: <strong id="steamFriendCodeValue" class="text-cyberCyan select-all">118697818</strong>
+                </div>
+                <button
+                  id="copySteamCodeBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#141c27] hover:bg-[#1b2636] border border-cyberCyan/40 hover:border-cyberCyan font-mono text-[10px] sm:text-xs text-cyberCyan transition-all cursor-pointer active:scale-[0.98]"
+                >
+                  <span>Copiar código</span>
+                </button>
+              </div>
+
+              <ol class="list-decimal list-inside space-y-1 leading-relaxed text-slate-300">
+                <li>En Steam, ve a <strong class="text-white">Amigos → Añadir un amigo</strong> e ingresa el código <strong class="text-cyberCyan">118697818</strong> para agregar a <strong class="text-white">Huachimingo</strong>.</li>
+                <li>Abre el enlace de <strong class="text-white">Warhammer 40,000: Space Marine 2</strong> en Steam e inicia sesión en tu cuenta.</li>
+                <li>Agrega el juego al carrito, elige <strong class="text-white">Comprar como regalo</strong>, selecciona a <strong class="text-white">Huachimingo</strong> como destinatario y completa la compra.</li>
+              </ol>
             </div>
           </div>
         </div>
@@ -1111,6 +1158,10 @@
         previewTitle: document.getElementById('previewTitle'),
         previewDescription: document.getElementById('previewDescription'),
         previewSpecs: document.getElementById('previewSpecs'),
+        steamGiftGuideBtn: document.getElementById('steamGiftGuideBtn'),
+        steamGiftGuidePanel: document.getElementById('steamGiftGuidePanel'),
+        steamUserHint: document.getElementById('steamUserHint'),
+        copySteamCodeBtn: document.getElementById('copySteamCodeBtn'),
         previewLinkBtn: document.getElementById('previewLinkBtn'),
         toastContainer: document.getElementById('toastContainer')
       };
@@ -1490,6 +1541,19 @@
         els.previewDescription.textContent = gift.description;
         els.previewLinkBtn.href = gift.link;
 
+        if (els.steamGiftGuideBtn && els.steamGiftGuidePanel) {
+          var isSteamGift = gift.store === 'Steam';
+          if (isSteamGift) {
+            els.steamGiftGuideBtn.classList.remove('hidden');
+            els.steamGiftGuideBtn.classList.add('inline-flex');
+          } else {
+            els.steamGiftGuideBtn.classList.add('hidden');
+            els.steamGiftGuideBtn.classList.remove('inline-flex');
+            els.steamGiftGuidePanel.classList.add('hidden');
+            els.steamGiftGuideBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+
         els.previewSpecs.innerHTML = '';
         gift.specs.forEach(function (spec) {
           var chip = document.createElement('span');
@@ -1537,6 +1601,25 @@
 
       // Inicialización
       loadState();
+
+      if (els.steamGiftGuideBtn && els.steamGiftGuidePanel) {
+        els.steamGiftGuideBtn.addEventListener('click', function () {
+          var isHidden = els.steamGiftGuidePanel.classList.contains('hidden');
+          if (isHidden) {
+            els.steamGiftGuidePanel.classList.remove('hidden');
+            els.steamGiftGuideBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            els.steamGiftGuidePanel.classList.add('hidden');
+            els.steamGiftGuideBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (els.copySteamCodeBtn) {
+        els.copySteamCodeBtn.addEventListener('click', function () {
+          copyText('118697818', 'Código de Steam copiado: 118697818');
+        });
+      }
 
       if (els.copySummaryBtn) {
         els.copySummaryBtn.addEventListener('click', function () {
